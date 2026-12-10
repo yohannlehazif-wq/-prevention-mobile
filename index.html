@@ -1,28 +1,551 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSE Les Achards - Pilotage opérationnel</title><style>
-:root{--nav:#0d2935;--brand:#087f72;--blue:#2870c8;--bg:#f3f6f9;--card:#fff;--line:#dce3e9;--text:#17212b;--muted:#647382;--red:#cf3f3f;--orange:#db8b00;--green:#14865d}*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}.side{background:var(--nav);color:white;padding:18px 12px;position:sticky;top:0;height:100vh}.brand{padding:8px 10px 20px;font-size:18px;font-weight:800}.brand small{display:block;color:#9eb8c3;font-weight:400;font-size:11px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#d4e2e8;padding:10px 11px;text-align:left;border-radius:8px;cursor:pointer}.nav button.on,.nav button:hover{background:#1b4a58;color:white}.main{min-width:0}.top{background:white;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{margin:0;font-size:19px}.top p{margin:2px 0;color:var(--muted);font-size:12px}.content{max-width:1500px;margin:auto;padding:20px}.page{display:none}.page.on{display:block}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.head h2{margin:0}.head p{margin:3px 0;color:var(--muted)}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(6,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 7px 20px #1732470c}.kpi span{color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:25px;margin:5px 0}.good{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}.cols{grid-template-columns:1.35fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}h3{margin:0 0 12px;font-size:15px}.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}.field label{display:block;font-weight:700;font-size:11px;color:#42505d;margin-bottom:4px}.input{width:100%;padding:8px 9px;border:1px solid #cbd5dd;border-radius:7px;background:white}.btn{border:0;border-radius:7px;padding:9px 12px;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:white}.secondary{background:#e5f3f1;color:#075e56}.danger{background:#fdeaea;color:#a52c2c}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}th{color:var(--muted);background:#fafbfc}.badge{display:inline-block;padding:3px 7px;border-radius:99px;font-weight:700;font-size:10px}.bg{background:#dcf4e8;color:#086c45}.bo{background:#fff0ce;color:#8c5900}.br{background:#fde5e5;color:#a12828}.bb{background:#e7f0ff;color:#225fae}.progress{height:8px;background:#edf1f4;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--brand)}.chart{height:250px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding:10px 6px 26px}.bargrp{height:100%;flex:1;display:flex;gap:3px;align-items:end;justify-content:center;position:relative}.bar{width:45%;background:var(--brand);border-radius:5px 5px 0 0;position:relative}.bar:hover:after{content:attr(data-v);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#17212b;color:white;padding:3px 5px;border-radius:4px;white-space:nowrap;font-size:10px}.bargrp label{position:absolute;bottom:-22px;font-size:10px;color:var(--muted)}.checks{display:grid;gap:7px}.check{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:8px}.check small{display:block;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.alert{border-left:4px solid var(--blue);background:#eef5ff;padding:11px;border-radius:6px;margin-bottom:8px}.source{font-size:12px;color:var(--muted)}.source a{color:var(--blue)}.toast{position:fixed;right:15px;bottom:15px;background:#17212b;color:white;padding:10px 14px;border-radius:8px;opacity:0;transition:.2s}.toast.show{opacity:1}@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.cols,.cols3{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.top{align-items:flex-start;flex-direction:column}.content{padding:12px}.kpis{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.check{grid-template-columns:1fr}}
-</style></head><body><div class="app"><aside class="side"><div class="brand">HSE Les Achards<small>Boulangerie industrielle • outil local hors ligne</small></div><nav class="nav">
-<button class="on" data-p="dash">▦ Tableau de bord</button><button data-p="collect">＋ Collecte mensuelle</button><button data-p="accidents">⚠ AT / MP / presqu'accidents</button><button data-p="actions">◎ Plan d'actions</button><button data-p="audit">✓ Audit terrain</button><button data-p="admin">▤ Administration HSE</button><button data-p="reg">§ Réglementation</button><button data-p="reports">⇩ Rapports & exports</button>
-</nav></aside><div class="main"><header class="top"><div><h1>Responsable Hygiène Sécurité • La Fournée Dorée</h1><p>Pilotage site, indicateurs, obligations administratives et prévention sectorielle</p></div><div><select id="period" class="input"></select></div></header><main class="content">
-<section id="dash" class="page on"><div class="head"><div><h2>Situation du mois</h2><p>Les données ci-dessous sont calculées depuis la collecte enregistrée.</p></div><button class="btn primary" onclick="go('collect')">Saisir les données</button></div><div class="grid kpis" id="kpis"></div><div class="grid cols" style="margin-top:14px"><article class="card"><h3>Évolution TF, TG et signalements</h3><div class="tabs"><button class="btn primary metric" data-m="tf">TF</button><button class="btn secondary metric" data-m="tg">TG</button><button class="btn secondary metric" data-m="near">Presqu'accidents</button></div><div id="trend" class="chart"></div></article><article class="card"><h3>Priorités automatiques</h3><div id="priorities"></div></article></div><article class="card" style="margin-top:14px"><h3>Prévention filière boulangerie industrielle</h3><div class="grid cols3"><div><strong>62 %</strong><p class="source">des accidents sont liés aux manutentions manuelles.</p></div><div><strong>20 %</strong><p class="source">des accidents sont liés aux chutes.</p></div><div><strong>97 %</strong><p class="source">des maladies professionnelles sont des TMS.</p></div></div></article></section>
-<section id="collect" class="page"><div class="head"><div><h2>Collecte mensuelle des indicateurs</h2><p>Saisissez les heures travaillées, événements, audits, formations, absentéisme et hygiène.</p></div><button class="btn primary" id="saveMonth">Enregistrer le mois</button></div><article class="card"><div class="form" id="monthForm"></div></article><article class="card" style="margin-top:14px"><h3>Indicateurs calculés</h3><div class="grid kpis" id="calcKpis"></div></article></section>
-<section id="accidents" class="page"><div class="head"><div><h2>Registre des événements</h2><p>Accidents, maladies professionnelles, soins, presqu'accidents et situations dangereuses.</p></div></div><article class="card"><div class="form"><div class="field"><label>Date</label><input id="evDate" type="date" class="input"></div><div class="field"><label>Type</label><select id="evType" class="input"><option>Accident avec arrêt</option><option>Accident sans arrêt</option><option>Soin bénin</option><option>Presqu'accident</option><option>Situation dangereuse</option><option>Maladie professionnelle</option></select></div><div class="field"><label>Secteur</label><select id="evArea" class="input"><option>Réception / stockage</option><option>Pétrissage</option><option>Façonnage</option><option>Cuisson</option><option>Conditionnement</option><option>Expédition</option><option>Nettoyage</option><option>Maintenance</option></select></div><div class="field"><label>Jours perdus</label><input id="evDays" type="number" min="0" class="input" value="0"></div><div class="field" style="grid-column:span 3"><label>Description factuelle</label><input id="evDesc" class="input" placeholder="Faits, tâche, équipement, lésion ou potentiel"></div><button id="addEvent" class="btn primary">Ajouter</button></div></article><article class="card" style="margin-top:14px"><div class="table"><table><thead><tr><th>Date</th><th>Type</th><th>Secteur</th><th>Description</th><th>Jours</th><th>Analyse</th><th></th></tr></thead><tbody id="eventRows"></tbody></table></div></article></section>
-<section id="actions" class="page"><div class="head"><div><h2>Plan d'actions</h2><p>Une action n'est clôturée qu'avec preuve et contrôle d'efficacité.</p></div></div><article class="card"><div class="form"><div class="field"><label>Action</label><input id="acTitle" class="input"></div><div class="field"><label>Origine</label><select id="acSource" class="input"><option>Accident</option><option>Audit</option><option>DUERP</option><option>Veille réglementaire</option><option>CSSCT</option><option>Hygiène</option></select></div><div class="field"><label>Responsable</label><input id="acOwner" class="input"></div><div class="field"><label>Échéance</label><input id="acDue" type="date" class="input"></div><div class="field"><label>Priorité</label><select id="acPrio" class="input"><option>Critique</option><option>Majeure</option><option selected>Standard</option></select></div><div class="field"><label>Preuve attendue</label><input id="acProof" class="input" placeholder="Photo, facture, mesure, feuille d'émargement"></div><button id="addAction" class="btn primary">Ajouter l'action</button></div></article><article class="card" style="margin-top:14px"><div class="table"><table><thead><tr><th>Action</th><th>Origine</th><th>Responsable</th><th>Échéance</th><th>Priorité</th><th>Preuve</th><th>Statut</th><th></th></tr></thead><tbody id="actionRows"></tbody></table></div></article></section>
-<section id="audit" class="page"><div class="head"><div><h2>Audit terrain sectoriel</h2><p>Contrôles adaptés aux risques récurrents de boulangerie industrielle.</p></div><button class="btn primary" id="saveAudit">Enregistrer le résultat</button></div><div class="grid cols"><article class="card"><div id="auditChecks" class="checks"></div></article><article class="card"><h3>Résultat</h3><div id="auditScore" style="font-size:38px;font-weight:900">0 %</div><div class="progress"><i id="auditBar" style="width:0"></i></div><p id="auditText" class="source">Compléter les contrôles.</p><button class="btn secondary" id="auditToAction">Créer les actions des non-conformités</button></article></div></section>
-<section id="admin" class="page"><div class="head"><div><h2>Administration HSE</h2><p>Échéancier des documents, contrôles, consultations et preuves obligatoires.</p></div><button class="btn primary" id="addAdmin">Ajouter une échéance</button></div><article class="card"><div class="form"><div class="field"><label>Élément</label><input id="adTitle" class="input" placeholder="DUERP, VGP, CSSCT..."></div><div class="field"><label>Catégorie</label><select id="adCat" class="input"><option>Évaluation des risques</option><option>Contrôle périodique</option><option>Formation / habilitation</option><option>CSE / CSSCT</option><option>AT/MP</option><option>Incendie</option><option>Produits chimiques</option><option>Hygiène alimentaire</option></select></div><div class="field"><label>Prochaine échéance</label><input id="adDue" type="date" class="input"></div><div class="field"><label>Responsable</label><input id="adOwner" class="input"></div></div></article><article class="card" style="margin-top:14px"><div class="table"><table><thead><tr><th>Élément</th><th>Catégorie</th><th>Échéance</th><th>Responsable</th><th>Alerte</th><th>Statut</th><th></th></tr></thead><tbody id="adminRows"></tbody></table></div></article></section>
-<section id="reg" class="page"><div class="head"><div><h2>Référentiel réglementaire et sectoriel</h2><p>Base de suivi à vérifier lors de chaque veille. Elle ne remplace pas l'analyse juridique de l'établissement.</p></div></div><div id="regList"></div></section>
-<section id="reports" class="page"><div class="head"><div><h2>Rapports et sauvegarde</h2><p>Exportez les données pour comité sécurité, CSSCT, direction ou sauvegarde.</p></div></div><div class="grid cols3"><article class="card"><h3>Export indicateurs</h3><p class="source">Format CSV compatible Excel.</p><button class="btn primary export" data-x="months">Télécharger CSV</button></article><article class="card"><h3>Export actions</h3><p class="source">Plan d'actions avec responsables et échéances.</p><button class="btn primary export" data-x="actions">Télécharger CSV</button></article><article class="card"><h3>Sauvegarde complète</h3><p class="source">Archive JSON réimportable dans cette application.</p><button class="btn primary" id="backup">Télécharger la sauvegarde</button><label class="btn secondary" style="display:inline-block;margin-top:8px">Importer JSON<input id="restore" type="file" accept="application/json" hidden></label></article></div><article class="card" style="margin-top:14px"><h3>Note méthodologique</h3><p>TF = accidents avec arrêt × 1 000 000 / heures travaillées. TG = journées perdues × 1 000 / heures travaillées. Les seuils de couleur de l'application sont des seuils internes de démonstration et doivent être validés par la direction HSE.</p></article></section>
-</main></div></div><div id="toast" class="toast"></div><script>
-(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const key='hse_achards_v2';const initial={months:[{period:'2026-07',hours:31500,staff:185,atStop:1,atNoStop:2,lost:24,near:8,danger:14,audits:92,actionsClosed:78,training:96,absence:4.2,hygiene:94,flour:88}],events:[],actions:[{title:'Installer une aspiration au poste de fleurage',source:'DUERP',owner:'Maintenance',due:'2027-01-31',prio:'Majeure',proof:'Mesure poussières et photo',status:'En cours'}],admin:[{title:'Mise à jour DUERP et programme annuel',cat:'Évaluation des risques',due:'2027-01-31',owner:'Responsable HSE',status:'À faire'},{title:'Réunion CSSCT trimestrielle',cat:'CSE / CSSCT',due:'2026-12-18',owner:'RH / HSE',status:'Planifiée'},{title:'Vérification extincteurs et RIA',cat:'Incendie',due:'2027-02-15',owner:'Services généraux',status:'À faire'},{title:'VGP chariots et appareils de levage',cat:'Contrôle périodique',due:'2027-01-10',owner:'Maintenance',status:'À faire'}],audits:[]};let db=JSON.parse(localStorage.getItem(key)||'null')||initial;const save=()=>localStorage.setItem(key,JSON.stringify(db));const toast=m=>{let t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};window.go=p=>{document.querySelector(`[data-p="${p}"]`).click()};$$('.nav button').forEach(b=>b.onclick=()=>{$$('.page').forEach(x=>x.classList.toggle('on',x.id===b.dataset.p));$$('.nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)});
-const fields=[['hours','Heures travaillées','number'],['staff','Effectif moyen','number'],['atStop','AT avec arrêt','number'],['atNoStop','AT sans arrêt','number'],['lost','Journées perdues','number'],['near','Presqu’accidents','number'],['danger','Situations dangereuses','number'],['audits','Audits réalisés (%)','number'],['actionsClosed','Actions clôturées (%)','number'],['training','Formations à jour (%)','number'],['absence','Absentéisme (%)','number'],['hygiene','Conformité hygiène (%)','number'],['flour','Maîtrise poussières farine (%)','number']];
-function periods(){let d=new Date(),a=[];for(let i=0;i<18;i++){let x=new Date(d.getFullYear(),d.getMonth()-i,1),v=x.toISOString().slice(0,7);a.push(`<option>${v}</option>`)}$('#period').innerHTML=a.join('');$('#period').value=db.months.at(-1)?.period||a[0].match(/>(.*)</)[1]}function month(){let p=$('#period').value;return db.months.find(x=>x.period===p)||{period:p,...Object.fromEntries(fields.map(x=>[x[0],0]))}}function tf(m){return m.hours?m.atStop*1e6/m.hours:0}function tg(m){return m.hours?m.lost*1000/m.hours:0}function renderForm(){let m=month();$('#monthForm').innerHTML=fields.map(f=>`<div class="field"><label>${f[1]}</label><input class="input mf" data-k="${f[0]}" type="${f[2]}" min="0" step="any" value="${m[f[0]]??0}"></div>`).join('');calcForm()}function calcForm(){let m={...month()};$$('.mf').forEach(x=>m[x.dataset.k]=+x.value||0);$('#calcKpis').innerHTML=kpiCards(m)}function kpiCards(m){return [[tf(m).toFixed(1),'TF',tf(m)>15?'bad':tf(m)>10?'warn':'good'],[tg(m).toFixed(2),'TG',tg(m)>.6?'bad':tg(m)>.3?'warn':'good'],[m.near,'Presqu’accidents',''],[m.danger,'Situations signalées',''],[m.actionsClosed+' %','Actions clôturées',m.actionsClosed<70?'bad':'good'],[m.flour+' %','Maîtrise farine',m.flour<80?'bad':'good']].map(x=>`<div class="card kpi"><span>${x[1]}</span><strong class="${x[2]}">${x[0].replace('.',',')}</strong></div>`).join('')}$('#monthForm').addEventListener('input',calcForm);$('#saveMonth').onclick=()=>{let m={period:$('#period').value};$$('.mf').forEach(x=>m[x.dataset.k]=+x.value||0);let i=db.months.findIndex(x=>x.period===m.period);i>=0?db.months[i]=m:db.months.push(m);db.months.sort((a,b)=>a.period.localeCompare(b.period));save();renderAll();toast('Mois enregistré')};$('#period').onchange=renderAll;
-function dashboard(){let m=month();$('#kpis').innerHTML=kpiCards(m);let ps=[];if(m.atStop)ps.push(['Accident avec arrêt','Lancer l’analyse sous 48 h, associer l’encadrement et suivre les actions.','br']);if(m.flour<90)ps.push(['Poussières de farine','Vérifier captage, chargement du pétrin et nettoyage par aspiration.','bo']);if(m.actionsClosed<80)ps.push(['Plan d’actions','Relancer les responsables sur les actions échues et contrôler les preuves.','bo']);if(m.audits<90)ps.push(['Audits terrain','Reprogrammer les audits non réalisés.','bb']);if(!ps.length)ps.push(['Situation maîtrisée','Maintenir la vigilance et valoriser les bonnes pratiques.','bg']);$('#priorities').innerHTML=ps.map(x=>`<div class="alert"><span class="badge ${x[2]}">${x[0]}</span><p>${x[1]}</p></div>`).join('');renderTrend('tf')}
-function renderTrend(k){let set=db.months.slice(-8),vals=set.map(m=>k==='tf'?tf(m):k==='tg'?tg(m):m.near),mx=Math.max(...vals,1);$('#trend').innerHTML=set.map((m,i)=>`<div class="bargrp"><div class="bar" data-v="${vals[i].toFixed(k==='tg'?2:1).replace('.',',')}" style="height:${Math.max(3,vals[i]/mx*100)}%"></div><label>${m.period.slice(5)}</label></div>`).join('');$$('.metric').forEach(b=>{b.className='btn '+(b.dataset.m===k?'primary':'secondary');b.onclick=()=>renderTrend(b.dataset.m)})}
-function renderEvents(){$('#eventRows').innerHTML=db.events.length?db.events.map((e,i)=>`<tr><td>${e.date}</td><td>${e.type}</td><td>${e.area}</td><td>${e.desc}</td><td>${e.days}</td><td><span class="badge ${e.analysis?'bg':'bo'}">${e.analysis?'Réalisée':'À faire'}</span></td><td><button class="btn danger delEv" data-i="${i}">×</button></td></tr>`).join(''):'<tr><td colspan="7">Aucun événement enregistré.</td></tr>';$$('.delEv').forEach(b=>b.onclick=()=>{db.events.splice(+b.dataset.i,1);save();renderEvents()})}$('#addEvent').onclick=()=>{if(!$('#evDesc').value.trim())return toast('Description obligatoire');db.events.unshift({date:$('#evDate').value,type:$('#evType').value,area:$('#evArea').value,days:+$('#evDays').value||0,desc:$('#evDesc').value.trim(),analysis:false});save();$('#evDesc').value='';renderEvents();toast('Événement enregistré')};
-function renderActions(){$('#actionRows').innerHTML=db.actions.map((a,i)=>`<tr><td>${a.title}</td><td>${a.source}</td><td>${a.owner}</td><td>${a.due}</td><td><span class="badge ${a.prio==='Critique'?'br':a.prio==='Majeure'?'bo':'bb'}">${a.prio}</span></td><td>${a.proof}</td><td><select class="input acStatus" data-i="${i}"><option ${a.status==='À faire'?'selected':''}>À faire</option><option ${a.status==='En cours'?'selected':''}>En cours</option><option ${a.status==='Clôturée'?'selected':''}>Clôturée</option></select></td><td><button class="btn danger delAc" data-i="${i}">×</button></td></tr>`).join('');$$('.acStatus').forEach(x=>x.onchange=()=>{db.actions[x.dataset.i].status=x.value;save()});$$('.delAc').forEach(x=>x.onclick=()=>{db.actions.splice(x.dataset.i,1);save();renderActions()})}$('#addAction').onclick=()=>{if(!$('#acTitle').value.trim())return toast('Intitulé obligatoire');db.actions.push({title:$('#acTitle').value.trim(),source:$('#acSource').value,owner:$('#acOwner').value,due:$('#acDue').value,prio:$('#acPrio').value,proof:$('#acProof').value,status:'À faire'});save();renderActions();toast('Action ajoutée')};
-const checks=[['Manutentions','Aides disponibles, charges et gestes répétitifs maîtrisés'],['Sols et circulations','Absence de farine/eau au sol, flux séparés'],['Poussières de farine','Captage, manche longue, eau avant farine, pas de soufflette'],['Machines','Protecteurs, arrêts d’urgence et consignation'],['Fours et chaleur','Protections brûlures, accès et ambiance thermique'],['Nettoyage','Aspiration adaptée, produits et consignation'],['Chimique','FDS, étiquetage, stockage, EPI'],['Bruit','Mesurage, réduction à la source, protections'],['Incendie / ATEX','Dégagements, poussières, moyens de secours'],['Formation','Accueil, habilitations, autorisations, recyclages']];function renderAudit(){ $('#auditChecks').innerHTML=checks.map((c,i)=>`<div class="check"><div><strong>${c[0]}</strong><small>${c[1]}</small></div><select class="input auditV" data-i="${i}"><option value="">Non évalué</option><option value="100">Conforme</option><option value="50">Partiel</option><option value="0">Non conforme</option><option value="na">N/A</option></select></div>`).join('');$$('.auditV').forEach(x=>x.onchange=scoreAudit)}function scoreAudit(){let v=$$('.auditV').map(x=>x.value).filter(x=>x&&x!=='na').map(Number),s=v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0;$('#auditScore').textContent=s+' %';$('#auditBar').style.width=s+'%';$('#auditBar').style.background=s>=85?'var(--green)':s>=70?'var(--orange)':'var(--red)';$('#auditText').textContent=s>=85?'Niveau maîtrisé, maintenir les contrôles.':s>=70?'Écarts à traiter et à vérifier.':'Plan d’actions prioritaire requis.';return s}$('#saveAudit').onclick=()=>{db.audits.push({date:new Date().toISOString().slice(0,10),score:scoreAudit()});save();toast('Audit enregistré')};$('#auditToAction').onclick=()=>{$$('.auditV').filter(x=>x.value==='0').forEach(x=>db.actions.push({title:'Corriger : '+checks[x.dataset.i][0],source:'Audit',owner:'À attribuer',due:'',prio:'Majeure',proof:'Photo et contrôle terrain',status:'À faire'}));save();renderActions();toast('Actions créées')};
-function renderAdmin(){let now=new Date();$('#adminRows').innerHTML=db.admin.map((a,i)=>{let days=Math.ceil((new Date(a.due)-now)/864e5),al=days<0?['Échue','br']:days<30?['< 30 jours','bo']:['À venir','bg'];return `<tr><td>${a.title}</td><td>${a.cat}</td><td>${a.due}</td><td>${a.owner}</td><td><span class="badge ${al[1]}">${al[0]}</span></td><td><select class="input adStatus" data-i="${i}"><option ${a.status==='À faire'?'selected':''}>À faire</option><option ${a.status==='Planifiée'?'selected':''}>Planifiée</option><option ${a.status==='Réalisée'?'selected':''}>Réalisée</option></select></td><td><button class="btn danger delAd" data-i="${i}">×</button></td></tr>`}).join('');$$('.adStatus').forEach(x=>x.onchange=()=>{db.admin[x.dataset.i].status=x.value;save()});$$('.delAd').forEach(x=>x.onclick=()=>{db.admin.splice(x.dataset.i,1);save();renderAdmin()})}$('#addAdmin').onclick=()=>{if(!$('#adTitle').value.trim())return toast('Élément obligatoire');db.admin.push({title:$('#adTitle').value,cat:$('#adCat').value,due:$('#adDue').value,owner:$('#adOwner').value,status:'À faire'});save();renderAdmin();toast('Échéance ajoutée')};
-const regs=[['DUERP et programme annuel','Évaluer chaque unité de travail, associer le CSE, tracer les actions et conserver les versions. Pour les entreprises d’au moins 50 salariés, intégrer le programme annuel de prévention des risques professionnels et d’amélioration des conditions de travail.','Code du travail / convention collective IDCC 3255'],['AT / MP','Déclaration AT, analyse des causes, registre éventuel des accidents bénins si conditions réunies, suivi des réserves et plans d’action.','Assurance Maladie – Risques professionnels'],['Manutentions et TMS','Priorité sectorielle : aides à la manutention, mécanisation, organisation des flux, hauteur des postes et prévention des gestes répétitifs.','Assurance Maladie : 62 % des accidents et 97 % des MP'],['Chutes','Nettoyage, revêtements antidérapants, évacuation des eaux et farines, escaliers/quais sécurisés.','Assurance Maladie : 20 % des accidents'],['Poussières de farine','Réduire l’émission à la source : captage, capotage, manche longue, eau avant farine, aspiration industrielle ; proscrire balai et soufflette.','INRS / Assurance Maladie'],['Machines et consignation','Inventaire, conformité, protecteurs, arrêts d’urgence, consignation et vérification après intervention.','Code du travail – équipements de travail'],['Incendie / ATEX','Évaluer poussières combustibles, zonage si nécessaire, document relatif à la protection contre les explosions, permis feu et exercices.','Code du travail / réglementation ATEX'],['CSE / CSSCT','Planifier consultations, inspections, analyse AT grave, présentation DUERP/PAPRIPACT et suivi des engagements.','Code du travail'],['Contrats de prévention','La CNO D058 permet la négociation de contrats de prévention jusqu’au 30 novembre 2028 pour les entreprises éligibles de la filière.','Assurance Maladie – circulaire CIR-31/2024'],['Hygiène alimentaire','Suivre PMS/HACCP, nettoyage-désinfection, nuisibles, allergènes, corps étrangers, températures et non-conformités, en articulation avec la sécurité du personnel.','Paquet hygiène / procédures internes']];function renderReg(){$('#regList').innerHTML=regs.map(r=>`<article class="card" style="margin-bottom:10px"><h3>${r[0]}</h3><p>${r[1]}</p><span class="badge bb">${r[2]}</span></article>`).join('')}
-function csv(rows,name){let s=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('
-'),b=new Blob(['﻿'+s],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}$$('.export').forEach(b=>b.onclick=()=>b.dataset.x==='months'?csv([['Période',...fields.map(f=>f[1]),'TF','TG'],...db.months.map(m=>[m.period,...fields.map(f=>m[f[0]]),tf(m),tg(m)])],'indicateurs_hse.csv'):csv([['Action','Origine','Responsable','Échéance','Priorité','Preuve','Statut'],...db.actions.map(a=>Object.values(a))],'plan_actions_hse.csv'));$('#backup').onclick=()=>{let a=document.createElement('a'),b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(b);a.download='sauvegarde_hse_achards.json';a.click()};$('#restore').onchange=e=>{let f=e.target.files[0],r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();renderAll();toast('Sauvegarde importée')}catch{toast('Fichier invalide')}};r.readAsText(f)};
-function renderAll(){renderForm();dashboard();renderEvents();renderActions();renderAdmin()}periods();$('#evDate').value=new Date().toISOString().slice(0,10);$('#acDue').value=new Date(Date.now()+30*864e5).toISOString().slice(0,10);$('#adDue').value=$('#acDue').value;renderAudit();renderReg();renderAll();})();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pilotage Sécurité Groupe — La Fournée Dorée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --panel2:#fffaf0; --text:#1c1917; --muted:#6b6560; --line:#e7e2d9;
+  --nav:#221407; --nav2:#3a240e; --gold:#c98a1b; --gold2:#e9b44c; --gold-soft:#fdf0d3;
+  --teal:#0f766e; --teal-soft:#e6f4f1; --red:#c2410c; --red-soft:#feece8; --amber:#b45309; --amber-soft:#fef3c7;
+  --green:#15803d; --green-soft:#e6f6ec; --blue:#1d4ed8; --blue-soft:#e8efff;
+  --radius:16px; --shadow:0 6px 24px rgba(34,20,7,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14100c; --panel:#211a14; --panel2:#2a2118; --text:#f5f0e8; --muted:#b8aca0; --line:#3d332a; --gold-soft:#3d2f14; --teal-soft:#123331; --shadow:0 6px 24px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,summary,input:not([type=checkbox],[type=radio]){min-height:44px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--nav),var(--nav2));color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--gold2),#a16207);display:grid;place-items:center;font-family:'Archivo';font-weight:900;font-size:19px;color:#221407;flex:none}
+.brand strong{display:block;font-size:15px;line-height:1.2}
+.brand small{color:#d6c7b2;font-size:12px}
+.side-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cbb99d;margin:18px 8px 8px;font-weight:800}
+.nav{display:grid;gap:5px}
+.nav button{border:0;text-align:left;padding:12px 13px;border-radius:11px;color:#e8ddcb;background:transparent;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;width:100%}
+.nav button .n-ico{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.10);display:grid;place-items:center;font-size:13px;flex:none}
+.nav button:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav button.active{background:#fff;color:#221407}
+.nav button.active .n-ico{background:var(--gold-soft);color:#92600a}
+.nav button .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:1px 7px;font-weight:800}
+.side-card{margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:12.5px;color:#e8ddcb}
+.side-card strong{color:#fff;display:block;margin-bottom:4px}
+.main{min-width:0}
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.topbar h1{font-size:19px}
+.topbar p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.content{padding:22px 24px 40px;max-width:1480px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.page-head h2{font-size:25px}
+.page-head p{margin:5px 0 0;color:var(--muted);max-width:640px}
+
+/* COMMON */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h3{font-size:16px;margin-bottom:6px}
+.grid{display:grid;gap:14px}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:#a87614}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn-sm{padding:7px 11px;min-height:38px;font-size:13px}
+.badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.b-good{background:var(--green-soft);color:var(--green)}.b-warn{background:var(--amber-soft);color:var(--amber)}.b-bad{background:var(--red-soft);color:var(--red)}.b-info{background:var(--blue-soft);color:var(--blue)}.b-gold{background:var(--gold-soft);color:#92600a}.b-teal{background:var(--teal-soft);color:var(--teal)}
+.input,.select,.textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);color:var(--text)}
+.textarea{min-height:84px;resize:vertical}
+.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.progress{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;border-radius:99px;transition:width .4s}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.alert-strip{display:flex;gap:12px;align-items:flex-start;background:#fff7e6;border:1.5px solid #f2d492;border-radius:14px;padding:14px 16px;margin-bottom:16px;color:#5c3d05}
+@media(prefers-color-scheme:dark){.alert-strip{background:#2e2410;color:#f5dfae}}
+.toast{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#1c1917;color:#fff;padding:12px 17px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:50;font-weight:700;max-width:min(92vw,440px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:none}
+
+/* DASHBOARD */
+.kpis{grid-template-columns:repeat(5,1fr)}
+.kpi .label{color:var(--muted);font-size:12.5px;font-weight:700}
+.kpi .value{font-size:31px;font-weight:900;font-family:'Archivo';margin:4px 0 2px}
+.kpi .trend{font-size:12px;font-weight:800}
+.up{color:var(--green)}.down{color:var(--red)}
+.sites-grid{grid-template-columns:repeat(4,1fr)}
+.site-card{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.site-card:hover{border-color:var(--gold)}
+.site-card .dept{font-family:'Archivo';font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.03em}
+.badge-wrap{white-space:normal;text-align:center;line-height:1.4}
+.site-card h3{font-size:16px}
+.charts{grid-template-columns:1.5fr 1fr}
+.bar-chart{height:230px;display:flex;align-items:flex-end;gap:10px;padding:16px 4px 26px;border-bottom:1px solid var(--line)}
+.bar-group{flex:1;height:100%;display:flex;gap:4px;align-items:flex-end;justify-content:center;position:relative}
+.bar{width:36%;min-width:11px;border-radius:6px 6px 0 0;position:relative}
+.bar-group label{position:absolute;bottom:-23px;font-size:11px;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.donut-wrap{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.donut{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;position:relative;margin:0 auto}
+.donut::after{content:"";width:94px;height:94px;background:var(--panel);border-radius:50%}
+.donut-c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:1;font-family:'Archivo';font-weight:900;font-size:23px;pointer-events:none}
+.donut-c small{display:block;font-family:'Manrope';font-size:10px;color:var(--muted);font-weight:700}
+.status-list{display:grid;gap:12px}
+.status-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.prio-list{display:grid;gap:10px}
+.prio{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;align-items:flex-start}
+.prio .sev{width:10px;align-self:stretch;border-radius:99px;flex:none}
+
+/* AUDITS */
+.form-grid{grid-template-columns:repeat(4,1fr);align-items:end}
+.audit-layout{grid-template-columns:1.55fr 1fr;align-items:start}
+.audit-row{display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.audit-row:last-child{border-bottom:0}
+.audit-row strong{display:block;font-size:14px}
+.audit-row small{color:var(--muted);display:block}
+.score-panel{text-align:center}
+.score-circle{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;margin:6px auto 12px;position:relative;background:conic-gradient(var(--teal) 0%,var(--line) 0)}
+.score-circle::after{content:"";position:absolute;width:108px;height:108px;border-radius:50%;background:var(--panel)}
+.score-circle output{position:relative;z-index:1;font-size:29px;font-weight:900;font-family:'Archivo'}
+.sticky{position:sticky;top:96px}
+.zone-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.chip.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+
+/* SIGNALEMENT */
+.big-types{grid-template-columns:repeat(3,1fr)}
+.type-btn{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 12px;cursor:pointer;text-align:center;font-weight:800;color:var(--text)}
+.type-btn .t-ico{font-size:24px;display:block;margin-bottom:5px}
+.type-btn.on{border-color:var(--gold);background:var(--gold-soft)}
+.sig-row{padding:13px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.danger-flag{display:none;background:var(--red-soft);border:1.5px solid #f3b8a6;color:var(--red);border-radius:12px;padding:12px 14px;font-weight:700;margin-top:10px}
+.danger-flag.show{display:block}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+label.check input{width:20px;height:20px;margin-top:2px;flex:none}
+
+/* ACTIONS TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters .select{width:auto;min-width:170px}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+
+/* REX / PREVENTION */
+.rex-grid{grid-template-columns:1fr 1fr;align-items:start}
+.notice{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:12px}
+.notice p{margin:6px 0}
+.pillars{grid-template-columns:repeat(4,1fr)}
+.pillar .p-ico{font-size:27px}
+.cal{grid-template-columns:repeat(3,1fr)}
+.cal .month{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.risk-grid{grid-template-columns:repeat(3,1fr)}
+.rps-q{padding:13px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.rps-q p{margin:0 0 8px;font-weight:700;font-size:14px}
+.rps-opts{display:flex;gap:6px;flex-wrap:wrap}
+.rps-opts button{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer;min-height:40px;color:var(--text)}
+.rps-opts button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.footer-note{margin-top:26px;padding:16px;border-radius:14px;background:var(--panel);border:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+
+@media(max-width:1150px){.kpis{grid-template-columns:repeat(3,1fr)}.sites-grid,.pillars{grid-template-columns:repeat(2,1fr)}.charts,.audit-layout,.rex-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,1fr)}.sticky{position:static}}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ .side{position:static;height:auto;padding:14px}
+ .brand{padding-bottom:12px}
+ .nav{grid-template-columns:1fr 1fr}
+ .side-card,.side-label{display:none}
+ .topbar{position:static;padding:13px 14px}
+ .content{padding:14px 14px 34px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .form-grid,.big-types,.cal,.risk-grid{grid-template-columns:1fr}
+ .sites-grid,.pillars{grid-template-columns:1fr}
+ .audit-row{grid-template-columns:1fr}
+ .donut-wrap{grid-template-columns:1fr}
+ .page-head h2{font-size:22px}
+}
+@media print{.side,.topbar .top-actions,.btn{display:none!important}.app{grid-template-columns:1fr}.page{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="brand-mark">FD</div><div><strong>La Fournée Dorée</strong><small>Pilotage Sécurité Groupe</small></div></div>
+  <div class="side-label">Terrain — Production</div>
+  <nav class="nav" aria-label="Navigation principale">
+    <button class="active" data-page="dashboard"><span class="n-ico">▦</span> Vue d'ensemble</button>
+    <button data-page="audit-prod"><span class="n-ico">✓</span> Audit production</button>
+    <button data-page="signalement"><span class="n-ico">⚑</span> Signalement terrain <span class="cnt" id="sigCount" style="display:none">0</span></button>
+    <button data-page="actions"><span class="n-ico">◎</span> Plans d'actions <span class="cnt" id="lateCount" style="display:none">0</span></button>
+    <button data-page="rex"><span class="n-ico">↺</span> REX &amp; accidents</button>
+  </nav>
+  <div class="side-label">Bureaux — Administratif</div>
+  <nav class="nav" aria-label="Navigation administratif">
+    <button data-page="audit-admin"><span class="n-ico">▣</span> Audit bureaux</button>
+    <button data-page="prevention"><span class="n-ico">♥</span> Prévention admin</button>
+    <button data-page="indicateurs"><span class="n-ico">⌁</span> Indicateurs</button>
+  </nav>
+  <div class="side-card"><strong>Coordinateur Sécurité Groupe</strong>4 sites de production + services administratifs du siège (Les Achards) et des bureaux de site. Piloter, harmoniser, accompagner, vérifier, partager.</div>
+  <div class="side-card"><strong>Réflexe terrain</strong>Un danger grave et imminent ? Sécurisez la zone, alertez le responsable de site, puis signalez ici.</div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+  <div><h1>Pilotage Sécurité Groupe</h1><p>La Fournée Dorée — outil terrain production &amp; prévention administrative • Session du <span id="todayLabel"></span></p></div>
+  <div class="top-actions">
+    <select id="globalSite" class="select" style="min-width:210px" aria-label="Site affiché">
+      <option value="Groupe">🌍 Vue Groupe — 4 sites</option><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option value="Admin">🗂 Bureaux / Administratif</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" id="exportAll">⬇ Exporter le bilan (CSV)</button>
+  </div>
+</header>
+
+<main class="content">
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard" class="page active">
+  <div class="page-head"><div><h2>Vue d'ensemble</h2><p>Performance sécurité des 4 ateliers et des bureaux, priorités du moment et actions en retard — en une lecture.</p></div><span class="badge b-gold badge-wrap">Données de démonstration • Déc. 2026 — remplacez par vos données réelles</span></div>
+
+  <div class="alert-strip"><span style="font-size:20px">⚠️</span><div><strong>Priorité Groupe : Sainte-Marie-aux-Chênes.</strong> Indice le plus bas (71), TF à 15,4 et 8 actions en retard. Renfort audit + revue du plan d'actions recommandés ce mois-ci. <button class="btn btn-gold btn-sm" data-goto="audit-prod" style="margin-left:6px">Lancer un audit →</button></div></div>
+
+  <div class="grid kpis">
+    <article class="card kpi"><div class="label">Indice sécurité</div><div class="value" id="kpiIndex">82</div><div class="trend up">▲ +4 pts vs N-1</div></article>
+    <article class="card kpi"><div class="label">Taux de fréquence (TF)</div><div class="value" id="kpiTf">10,3</div><div class="trend up">▼ −1,8 sur 12 mois</div></article>
+    <article class="card kpi"><div class="label">Taux de gravité (TG)</div><div class="value" id="kpiTg">0,38</div><div class="trend up">▼ −0,07 sur 12 mois</div></article>
+    <article class="card kpi"><div class="label">Actions en retard</div><div class="value" id="kpiLate">18</div><div class="trend down">dont 5 critiques / majeures</div></article>
+    <article class="card kpi"><div class="label">Postes admin évalués</div><div class="value" id="kpiAdmin">46%</div><div class="trend down">Objectif : 100 % des bureaux</div></article>
+  </div>
+
+  <h3 style="margin:22px 0 10px;font-size:17px">Les 4 ateliers + les bureaux</h3>
+  <div class="grid sites-grid" id="siteCards"></div>
+
+  <div class="grid charts" style="margin-top:14px">
+    <article class="card"><h3>Évolution mensuelle — TF &amp; accidents avec arrêt</h3><div class="legend"><span><i class="dot" style="background:#0f766e"></i>TF</span><span><i class="dot" style="background:#e9b44c"></i>Accidents avec arrêt</span></div><div class="bar-chart" id="trendChart"></div><p class="small muted" style="margin-top:26px">Tendance Groupe sur 6 mois. Le TF recule mais reste au-dessus de la cible de 8.</p></article>
+    <article class="card"><h3>Avancement des plans d'actions</h3><div class="donut-wrap"><div style="position:relative;width:148px;height:148px;margin:0 auto;flex:none"><div class="donut" id="donut"></div><div class="donut-c"><span id="donePct">—</span><small>clôturées</small></div></div><div class="status-list" id="actionStatus"></div></div><p class="small muted" style="margin-top:14px">Calculé en direct depuis le plan d'actions de cette session.</p></article>
+  </div>
+
+  <div class="grid charts" style="margin-top:14px">
+    <article class="card"><h3>Priorités terrain du moment</h3><div class="prio-list">
+      <div class="prio"><span class="sev" style="background:#c2410c"></span><div><strong>Consignation changement d'outil — Bassou</strong><p class="small muted" style="margin:2px 0">Écart relevé en audit : vérification croisée non tracée. Action critique au plan, échéance 18/12.</p></div></div>
+      <div class="prio"><span class="sev" style="background:#b45309"></span><div><strong>Circulation piétons / chariots — Sainte-Marie-aux-Chênes</strong><p class="small muted" style="margin:2px 0">Séparation des flux zone expédition à matérialiser avant le pic d'activité de fin d'année.</p></div></div>
+      <div class="prio"><span class="sev" style="background:#b45309"></span><div><strong>Poussières de farine &amp; nettoyage — tous sites</strong><p class="small muted" style="margin:2px 0">Rappel : soufflage à l'air comprimé proscrit, aspiration adaptée et FDS des produits de nettoyage à jour.</p></div></div>
+    </div></article>
+    <article class="card" style="background:var(--panel2)"><h3>🗂 Focus bureaux — le risque qu'on ne voit pas</h3><p class="small" style="margin-top:4px">Les services administratifs (RH, Comptabilité, ADV, Achats, Qualité, Accueil — siège des Achards et bureaux des 4 sites) concentrent des risques différents : <strong>troubles musculo-squelettiques liés à l'écran, risques psychosociaux, sédentarité, chutes de plain-pied</strong>. Seuls 46 % des postes de bureau ont été évalués.</p><div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-teal btn-sm" data-goto="audit-admin">Auditer un bureau →</button><button class="btn btn-ghost btn-sm" data-goto="prevention">Plan de prévention admin</button></div></article>
+  </div>
+</section>
+
+<!-- ============ AUDIT PRODUCTION ============ -->
+<section id="audit-prod" class="page">
+  <div class="page-head"><div><h2>Mini-audit terrain — Production</h2><p>Grille adaptée aux ateliers de viennoiserie : fours, farine, feuilletage, froid, expédition. Score instantané, actions générées automatiquement pour chaque écart.</p></div><button class="btn btn-gold" id="saveAuditProd">Enregistrer &amp; générer les actions</button></div>
+  <article class="card"><div class="grid form-grid">
+    <div class="field"><label>Site</label><select id="apSite" class="select"><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option></select></div>
+    <div class="field"><label>Zone auditée</label><select id="apZone" class="select"><option>Production / lignes</option><option>Four / cuisson</option><option>Préparation / pétrissage</option><option>Conditionnement</option><option>Expédition / logistique</option><option>Maintenance / atelier</option><option>Laboratoire / qualité</option></select></div>
+    <div class="field"><label>Auditeur</label><input id="apAuditor" class="input" value="Yoann LE HAZIF"></div>
+    <div class="field"><label>Date</label><input id="apDate" type="date" class="input"></div>
+  </div></article>
+  <div class="grid audit-layout" style="margin-top:14px">
+    <article class="card"><h3>Points de contrôle — atelier</h3><div id="auditProdRows"></div></article>
+    <article class="card sticky"><h3>Résultat instantané</h3><div class="score-panel"><div class="score-circle" id="scoreCircleProd"><output id="scoreProd">0%</output></div><h3 id="levelProd">À compléter</h3><p class="muted small" id="adviceProd">Renseignez les points de contrôle.</p><div class="progress"><span id="barProd" style="width:0;background:#0f766e"></span></div><p style="margin-top:10px"><strong id="ncProd">0</strong> non-conformité(s) • <strong id="pcProd">0</strong> partielle(s)</p><p class="small muted">Chaque « Non conforme » crée automatiquement une action au plan, attribuée au site audité.</p></div></article>
+  </div>
+</section>
+
+<!-- ============ AUDIT ADMIN ============ -->
+<section id="audit-admin" class="page">
+  <div class="page-head"><div><h2>Audit bureaux — Prévention administrative</h2><p>La prévention ne s'arrête pas à la porte de l'atelier. Cette grille couvre les risques des métiers administratifs : écran, posture, charge mentale, sédentarité, environnement de bureau.</p></div><button class="btn btn-teal" id="saveAuditAdmin">Enregistrer &amp; générer les actions</button></div>
+  <div class="alert-strip"><span style="font-size:20px">🗂</span><div><strong>Services concernés :</strong> RH, Comptabilité / Finance, ADV &amp; Commercial sédentaire, Achats, Qualité (partie bureau), Informatique, Direction, Accueil — au siège des Achards et dans les bureaux des sites de Bassou, Sainte-Marie-aux-Chênes et Bourg-de-Péage, y compris en télétravail.</div></div>
+  <article class="card"><div class="grid form-grid">
+    <div class="field"><label>Site / service</label><select id="aaSite" class="select"><option>Les Achards — Siège / Admin</option><option>Les Achards — Bureaux de site</option><option>Bassou — Bureaux</option><option>Sainte-Marie-aux-Chênes — Bureaux</option><option>Bourg-de-Péage — Bureaux</option><option>Télétravail</option></select></div>
+    <div class="field"><label>Service</label><select id="aaService" class="select"><option>RH</option><option>Comptabilité / Finance</option><option>ADV / Commercial</option><option>Achats</option><option>Qualité</option><option>Informatique</option><option>Direction</option><option>Accueil / Secrétariat</option></select></div>
+    <div class="field"><label>Auditeur</label><input id="aaAuditor" class="input" value="Yoann LE HAZIF"></div>
+    <div class="field"><label>Date</label><input id="aaDate" type="date" class="input"></div>
+  </div></article>
+  <div class="grid audit-layout" style="margin-top:14px">
+    <article class="card"><h3>Points de contrôle — poste &amp; environnement de bureau</h3><div id="auditAdminRows"></div></article>
+    <article class="card sticky"><h3>Résultat instantané</h3><div class="score-panel"><div class="score-circle" id="scoreCircleAdmin"><output id="scoreAdmin">0%</output></div><h3 id="levelAdmin">À compléter</h3><p class="muted small" id="adviceAdmin">Renseignez les points de contrôle.</p><div class="progress"><span id="barAdmin" style="width:0;background:#0f766e"></span></div><p style="margin-top:10px"><strong id="ncAdmin">0</strong> non-conformité(s) • <strong id="pcAdmin">0</strong> partielle(s)</p></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h3 style="text-align:left">Repérage RPS — 5 signaux (anonyme, collectif)</h3>
+      <p class="small muted" style="text-align:left">À remplir avec le manager du service, jamais nominativement. Un score bas n'est pas un diagnostic : c'est un signal pour ouvrir le dialogue et, si besoin, saisir la médecine du travail / le référent RPS.</p>
+      <div id="rpsBox" style="text-align:left"></div>
+      <div class="card" style="box-shadow:none;background:var(--panel2);text-align:left"><strong id="rpsResult">Répondez aux 5 questions</strong><p class="small muted" id="rpsAdvice" style="margin:4px 0 0">Échelle : 0 = jamais / très dégradé, 3 = toujours / sain.</p></div>
+    </article>
+  </div>
+  <h3 style="margin:22px 0 10px;font-size:17px">Les 6 risques administratifs à connaître</h3>
+  <div class="grid risk-grid" id="adminRisks"></div>
+</section>
+
+<!-- ============ SIGNALEMENT ============ -->
+<section id="signalement" class="page">
+  <div class="page-head"><div><h2>Signalement terrain — 30 secondes</h2><p>Conçu pour le terrain : gros boutons, aucun champ inutile. Un signalement vaut mieux qu'un accident. Aucun signalement n'est sanctionné.</p></div></div>
+  <div class="grid audit-layout">
+    <article class="card"><h3>1 · De quoi s'agit-il ?</h3>
+      <div class="grid big-types" id="sigTypes">
+        <button class="type-btn on" data-t="Situation dangereuse"><span class="t-ico">⚠️</span>Situation dangereuse</button>
+        <button class="type-btn" data-t="Presqu'accident"><span class="t-ico">💥</span>Presqu'accident</button>
+        <button class="type-btn" data-t="Accident / soin"><span class="t-ico">🩹</span>Accident / soin</button>
+        <button class="type-btn" data-t="Dysfonctionnement matériel"><span class="t-ico">⚙️</span>Matériel défaillant</button>
+        <button class="type-btn" data-t="Risque bureau / admin"><span class="t-ico">🗂</span>Risque bureau</button>
+        <button class="type-btn" data-t="Idée d'amélioration"><span class="t-ico">💡</span>Idée d'amélioration</button>
+      </div>
+      <div class="grid form-grid" style="margin-top:16px;grid-template-columns:1fr 1fr">
+        <div class="field"><label>Site</label><select id="sigSite" class="select"><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Siège</option></select></div>
+        <div class="field"><label>Zone précise</label><input id="sigZone" class="input" placeholder="Ex. Ligne 2, four n°3, open-space compta…"></div>
+      </div>
+      <div class="field" style="margin-top:10px"><label>Gravité potentielle</label><div class="zone-chips" id="sigSev"><button class="chip" data-s="Faible">Faible</button><button class="chip on" data-s="Moyenne">Moyenne</button><button class="chip" data-s="Élevée">Élevée</button><button class="chip" data-s="Grave et imminent">🚨 Grave et imminent</button></div></div>
+      <div class="danger-flag" id="dangerFlag">🚨 <strong>Danger grave et imminent :</strong> mettez-vous en sécurité, balisez la zone si possible sans vous exposer, alertez immédiatement le responsable de site et exercez si besoin votre droit de retrait. Ce signalement ne remplace pas l'alerte directe.</div>
+      <div class="field" style="margin-top:12px"><label>Faits observés (quoi, où, quand — sans interprétation)</label><textarea id="sigFacts" class="textarea" placeholder="Ex. Le protecteur de la diviseuse est resté ouvert pendant le nettoyage, ligne en marche…"></textarea></div>
+      <div class="field"><label>Action immédiate déjà prise (si applicable)</label><input id="sigAction" class="input" placeholder="Ex. Zone balisée, chef d'équipe prévenu à 10h15"></div>
+      <label class="check" style="margin-top:12px"><input type="checkbox" id="sigToAction"> <span>Créer aussi une action au plan d'actions Groupe (recommandé si gravité moyenne ou plus)</span></label>
+      <button class="btn btn-gold" id="publishSig" style="width:100%;margin-top:14px;font-size:16px">📤 Envoyer le signalement</button>
+      <p class="small muted">Dans cette version de démonstration, les signalements restent dans la session ouverte et alimentent le compteur et le plan d'actions. En production, branchez l'envoi vers la boîte HSE / l'outil Groupe.</p>
+    </article>
+    <article class="card"><h3>Signalements de cette session</h3><div id="sigList"><p class="empty">Aucun signalement pour l'instant.<br>Le premier signalement du jour est souvent le plus utile.</p></div></article>
+  </div>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section id="actions" class="page">
+  <div class="page-head"><div><h2>Plans d'actions Groupe</h2><p>Production + administratif dans un seul plan : chaque constat devient une action attribuée, datée et vérifiable. Les retards se calculent automatiquement.</p></div><button class="btn btn-ghost" id="exportActions">⬇ Exporter (CSV)</button></div>
+  <article class="card"><div class="grid" style="grid-template-columns:1.5fr 1fr 1fr .9fr 1fr auto;align-items:end" id="actionFormGrid">
+    <div class="field"><label>Action</label><input id="actTitle" class="input" placeholder="Ex. Régler les sièges du service comptabilité"></div>
+    <div class="field"><label>Périmètre</label><select id="actSite" class="select"><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Admin</option><option>Groupe</option></select></div>
+    <div class="field"><label>Responsable</label><input id="actOwner" class="input" placeholder="Nom / fonction"></div>
+    <div class="field"><label>Priorité</label><select id="actPriority" class="select"><option>Critique</option><option>Majeure</option><option selected>Standard</option><option>Mineure</option></select></div>
+    <div class="field"><label>Échéance</label><input id="actDue" type="date" class="input"></div>
+    <button class="btn btn-gold" id="addAction">+ Ajouter</button>
+  </div></article>
+  <article class="card" style="margin-top:14px">
+    <div class="filters">
+      <select id="filterSite" class="select"><option>Tous les périmètres</option><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Admin</option><option>Groupe</option></select>
+      <select id="filterStatus" class="select"><option>Tous les statuts</option><option>À faire</option><option>En cours</option><option>Clôturée</option><option>En retard</option></select>
+      <select id="filterSrc" class="select"><option>Toutes les sources</option><option>Audit production</option><option>Audit bureaux</option><option>Signalement</option><option>REX</option><option>Manuel</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Action</th><th>Périmètre</th><th>Source</th><th>Responsable</th><th>Priorité</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody id="actionRows"></tbody></table></div>
+  </article>
+</section>
+
+<!-- ============ REX ============ -->
+<section id="rex" class="page">
+  <div class="page-head"><div><h2>REX &amp; analyse d'événement</h2><p>Un événement sur un site doit protéger les quatre sites — et les bureaux. Faits d'abord, causes ensuite, mesure partagée toujours.</p></div></div>
+  <div class="grid rex-grid">
+    <article class="card"><h3>Nouvel événement</h3>
+      <div class="field"><label>Site / périmètre</label><select id="rexSite" class="select"><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Admin</option></select></div>
+      <div class="field"><label>Type</label><select id="rexType" class="select"><option>Accident avec arrêt</option><option>Accident sans arrêt</option><option>Presqu'accident</option><option>Situation dangereuse</option><option>Événement bureau (TMS, RPS, chute…)</option></select></div>
+      <div class="field"><label>Faits observés</label><textarea id="rexFacts" class="textarea" placeholder="Décrire les faits, sans interprétation ni recherche de coupable…"></textarea></div>
+      <div class="field"><label>Causes profondes — 5 pourquoi</label><textarea id="rexCause" class="textarea" placeholder="Organisation, matériel, méthode, compétences, environnement…"></textarea></div>
+      <div class="field"><label>Mesure à partager aux autres sites</label><textarea id="rexMeasure" class="textarea" placeholder="Mesure concrète + responsable + délai + preuve attendue…"></textarea></div>
+      <button class="btn btn-gold" id="publishRex" style="width:100%">Publier le REX Groupe</button>
+    </article>
+    <article class="card"><h3>REX publiés <span class="badge b-info">exemples de démonstration</span></h3><div id="rexList">
+      <div class="notice"><strong>🔒 Changement d'outil sur ligne — consignation</strong><p>Rappel du standard de consignation et vérification croisée du mode opératoire déployés sur les quatre sites, avec traçabilité signée.</p><small class="muted">Bassou • Diffusé à tous les sites</small></div>
+      <div class="notice"><strong>🗂 Chute de plain-pied — câbles en open-space</strong><p>Cheminements de câbles sous goulottes, suppression des multiprises en cascade et dégagement des circulations dans les bureaux du siège.</p><small class="muted">Les Achards — Siège / Admin • Diffusé aux bureaux des 4 sites</small></div>
+    </div></article>
+  </div>
+</section>
+
+<!-- ============ PREVENTION ADMIN ============ -->
+<section id="prevention" class="page">
+  <div class="page-head"><div><h2>Prévention administrative — programme Groupe</h2><p>Un plan annuel simple et tenable pour les métiers de bureau : le corps, l'esprit, le mouvement et l'environnement de travail.</p></div><button class="btn btn-teal" data-goto="audit-admin">Lancer l'audit bureaux →</button></div>
+  <div class="grid pillars">
+    <article class="card pillar"><div class="p-ico">🖥️</div><h3>1 · Le corps au poste</h3><p class="small muted">Écran à hauteur des yeux, siège réglé, pieds à plat, pauses visuelles 20-8-2. Objectif : 100 % des postes évalués et réglés, renouvelé à chaque arrivée / déménagement.</p><span class="badge b-teal">TMS • Fatigue visuelle</span></article>
+    <article class="card pillar"><div class="p-ico">🧠</div><h3>2 · L'esprit au travail</h3><p class="small muted">Charge mentale, pics d'activité (clôtures comptables, paie, campagnes commerciales), interruptions permanentes. Repérage collectif des signaux RPS, droit à la déconnexion, entretiens charge de travail.</p><span class="badge b-gold">RPS • Charge mentale</span></article>
+    <article class="card pillar"><div class="p-ico">🚶</div><h3>3 · Le mouvement</h3><p class="small muted">Lutter contre la sédentarité : pauses actives, réunions debout ou en marchant, escaliers valorisés, micro-pauses toutes les heures. Le bureau n'est pas une ligne de production immobile.</p><span class="badge b-info">Sédentarité</span></article>
+    <article class="card pillar"><div class="p-ico">🏢</div><h3>4 · Un bureau sûr</h3><p class="small muted">Circulations dégagées, câbles gérés, archivage sans grimper, multiprises maîtrisées, éclairage sans reflets, qualité de l'air et bruit en open-space traités comme de vrais sujets sécurité.</p><span class="badge b-warn">Chutes • Électrique • Incendie</span></article>
+  </div>
+
+  <h3 style="margin:22px 0 10px;font-size:17px">Calendrier annuel de prévention — bureaux</h3>
+  <div class="grid cal" id="calGrid"></div>
+
+  <div class="grid rex-grid" style="margin-top:14px">
+    <article class="card"><h3>Check-list du manager administratif</h3><p class="small muted">À passer en revue chaque trimestre avec son équipe — 10 minutes en réunion de service suffisent.</p><div id="managerCheck" style="display:grid;gap:9px;margin-top:10px"></div></article>
+    <article class="card"><h3>Situations du quotidien admin — le bon réflexe</h3>
+      <div class="notice"><strong>Clôture comptable / paie : pic de charge</strong><p class="small">Anticiper, lisser ce qui peut l'être, interdire les « urgences » non vitales pendant le pic, prévoir la récupération. Un pic prévu n'est pas une fatalité RPS.</p></div>
+      <div class="notice"><strong>Déménagement / nouvel arrivant</strong><p class="small">Réglage du poste le jour J (siège, écran, repose-pieds si besoin), pas « on verra plus tard » : c'est dans les 3 premiers mois que les mauvaises postures s'installent.</p></div>
+      <div class="notice"><strong>Télétravail</strong><p class="small">Même exigences qu'au bureau : écran surélevé, siège adapté, pauses. Auto-diagnostic du poste à domicile intégré à l'audit bureaux (périmètre « Télétravail »).</p></div>
+      <div class="notice"><strong>Archives &amp; dossiers lourds</strong><p class="small">Rangement lourd en bas, léger en haut, escabeau — jamais de chaise à roulettes comme marchepied. Cartons limités en poids, chariot pour les transferts.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ INDICATEURS ============ -->
+<section id="indicateurs" class="page">
+  <div class="page-head"><div><h2>Indicateurs de pilotage</h2><p>Production et administratif côte à côte, pour le comité sécurité Groupe.</p></div></div>
+  <article class="card"><div style="display:flex;gap:8px;flex-wrap:wrap" id="metricButtons">
+    <button class="btn btn-gold" data-metric="tf">TF production</button><button class="btn btn-ghost" data-metric="tg">TG production</button><button class="btn btn-ghost" data-metric="audit">Audits réalisés</button><button class="btn btn-ghost" data-metric="admin">Postes admin évalués</button><button class="btn btn-ghost" data-metric="closure">Clôture actions</button>
+  </div><div id="metricChart" style="margin-top:18px"></div></article>
+  <div class="grid charts" style="margin-top:14px">
+    <article class="card"><h3>Ce que ces chiffres ne disent pas</h3><p class="small muted">Un TF qui baisse avec des signalements qui montent est souvent bon signe : la parole se libère avant l'accident. À l'inverse, zéro signalement sur un site n'est jamais un objectif — c'est un signal d'alerte sur la confiance. Pour l'administratif, suivez autant les signaux faibles (heures supplémentaires récurrentes, turnover d'un service, arrêts courts répétés) que les accidents déclarés.</p></article>
+    <article class="card"><h3>Ma vision du rôle — Coordinateur Sécurité Groupe</h3><p class="small">« Je ne me projette pas dans un rôle qui ferait la sécurité à la place des sites. Ma contribution : donner un cadre commun — production <em>et</em> bureaux —, faciliter le passage du constat à l'action, puis vérifier que les mesures sont réellement mises en œuvre et efficaces. »</p><p class="small muted">Identifier → Prioriser → Déployer → Vérifier → Partager → Améliorer.</p></article>
+  </div>
+  <div class="footer-note">Sources entreprise : <a href="https://www.lafourneedoree.fr/nos-ateliers/" target="_blank" rel="noopener">La Fournée Dorée — Nos ateliers</a> (spécialités et historique des 4 sites) • <a href="https://www.lafourneedoree.fr/" target="_blank" rel="noopener">lafourneedoree.fr</a>. Entreprise familiale fondée en 1997, siège aux Achards (85). Les indicateurs chiffrés affichés sont des données de démonstration de l'outil, à remplacer par les données réelles du Groupe. Les saisies de cette session ne sont pas conservées après fermeture de la page.</div>
+</section>
+
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function fmt(n,d){return n.toFixed(d).replace('.',',')}
+
+/* ---------- NAV ---------- */
+function nav(page){$$('.page').forEach(function(x){x.classList.toggle('active',x.id===page)});$$('.nav button').forEach(function(x){x.classList.toggle('active',x.dataset.page===page)});window.scrollTo(0,0)}
+$$('.nav button').forEach(function(b){b.addEventListener('click',function(){nav(b.dataset.page)})});
+$$('[data-goto]').forEach(function(b){b.addEventListener('click',function(){nav(b.dataset.goto)})});
+
+/* ---------- DATA (démonstration) ---------- */
+var sitesData={
+ 'Groupe':{index:82,tf:10.3,tg:.38,late:18,admin:46},
+ 'Les Achards':{index:88,tf:8.1,tg:.24,late:2,admin:62},
+ 'Bassou':{index:80,tf:11.2,tg:.41,late:5,admin:41},
+ 'Sainte-Marie-aux-Chênes':{index:71,tf:15.4,tg:.63,late:8,admin:28},
+ 'Bourg-de-Péage':{index:84,tf:9.2,tg:.31,late:3,admin:55},
+ 'Admin':{index:76,tf:2.1,tg:.09,late:6,admin:46}
+};
+var siteCards=[
+ {name:'Les Achards',dept:'85 • Vendée',tag:'Siège + atelier historique (1999)',spec:'Gâche vendéenne • Pancakes à la Crème Fraîche (atelier COOK, 2020) • Services administratifs du Groupe',index:88,tf:8.1,late:2,admin:62},
+ {name:'Bassou',dept:'89 • Yonne',tag:'Atelier Bourgogne (2010)',spec:'Produits feuilletés : Croissants, Pains au Chocolat, Croissants Burgers',index:80,tf:11.2,late:5,admin:41},
+ {name:'Sainte-Marie-aux-Chênes',dept:'57 • Moselle',tag:'Atelier Lorraine (2001)',spec:'Le Chinois • Produits salés : Brioch\u2019Burgers, Viennois',index:71,tf:15.4,late:8,admin:28},
+ {name:'Bourg-de-Péage',dept:'26 • Drôme',tag:'Atelier PODIS (2016)',spec:'Brioche Tressée au Sucre Perlé • Brioches Parisiennes',index:84,tf:9.2,late:3,admin:55}
+];
+function lvl(n){return n>=85?['Mature','b-good']:n>=75?['En progrès','b-info']:n>=65?['À renforcer','b-warn']:['Critique','b-bad']}
+$('#siteCards').innerHTML=siteCards.map(function(s){var l=lvl(s.index);return '<button class="card site-card" data-site="'+s.name+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><span class="dept">📍 '+s.dept+'</span><span class="badge '+l[1]+'">Indice '+s.index+' — '+l[0]+'</span></div><h3>'+s.name+'</h3><p class="small" style="font-weight:700;margin:2px 0">'+s.tag+'</p><p class="small muted" style="margin:2px 0 10px">'+s.spec+'</p><div class="progress"><span style="width:'+s.index+'%;background:#c98a1b"></span></div><p class="small" style="margin:8px 0 0">TF <strong>'+fmt(s.tf,1)+'</strong> • <strong>'+s.late+'</strong> action(s) en retard • Postes admin évalués : <strong>'+s.admin+' %</strong></p></button>'}).join('')+
+ '<button class="card site-card" data-site="Admin" style="border-color:var(--teal);background:var(--teal-soft)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="dept" style="color:var(--teal)">🗂 Bureaux</span><span class="badge b-teal">Nouveau périmètre</span></div><h3>Bureaux / Administratif</h3><p class="small" style="font-weight:700;margin:2px 0">Siège des Achards + bureaux des 4 sites</p><p class="small muted" style="margin:2px 0 10px">RH, Compta, ADV, Achats, Qualité, Accueil, Direction — écran, RPS, sédentarité, chutes de plain-pied.</p><div class="progress"><span style="width:46%;background:#0f766e"></span></div><p class="small" style="margin:8px 0 0"><strong>46 %</strong> des postes évalués • Objectif 100 % — cliquez pour le détail</p></button>';
+$$('.site-card').forEach(function(c){c.addEventListener('click',function(){var s=c.dataset.site;$('#globalSite').value=(s==='Admin')?'Admin':s;updateKpi($('#globalSite').value);if(s==='Admin'){nav('audit-admin')}else{toast('Vue filtrée : '+s)}})});
+
+function updateKpi(name){var d=sitesData[name]||sitesData['Groupe'];$('#kpiIndex').textContent=d.index;$('#kpiTf').textContent=fmt(d.tf,1);$('#kpiTg').textContent=fmt(d.tg,2);$('#kpiLate').textContent=d.late;$('#kpiAdmin').textContent=d.admin+'%'}
+$('#globalSite').addEventListener('change',function(e){updateKpi(e.target.value);toast('Vue : '+e.target.selectedOptions[0].text)});
+
+/* Trend chart */
+(function(){var months=['Juil','Août','Sept','Oct','Nov','Déc'],tf=[12.4,12.1,11.6,11.2,10.8,10.3],acc=[3,3,2,3,2,2],max=14;$('#trendChart').innerHTML=months.map(function(m,i){return '<div class="bar-group"><div class="bar" style="height:'+(tf[i]/max*100)+'%;background:#0f766e" title="TF '+fmt(tf[i],1)+'"></div><div class="bar" style="height:'+(acc[i]/max*100)+'%;background:#e9b44c" title="'+acc[i]+' accidents"></div><label>'+m+'</label></div>'}).join('')})();
+
+/* ---------- ACTIONS (mémoire de session) ---------- */
+var today=new Date(); today.setHours(0,0,0,0);
+function dstr(d){return d.toISOString().slice(0,10)}
+function plusDays(n){var d=new Date(today.getTime()+n*864e5);return dstr(d)}
+var actions=[
+ {title:'Réviser la consignation changement d\u2019outil (LOTOTO) + vérification croisée',site:'Bassou',src:'Audit production',owner:'Resp. maintenance',priority:'Critique',due:plusDays(8),status:'En cours'},
+ {title:'Séparer le flux piétons / chariots zone expédition (marquage + barrières)',site:'Sainte-Marie-aux-Chênes',src:'Audit production',owner:'Direction site',priority:'Majeure',due:plusDays(12),status:'À faire'},
+ {title:'Actualiser l\u2019accueil sécurité des intérimaires',site:'Les Achards',src:'Manuel',owner:'RH / HSE',priority:'Standard',due:plusDays(-20),status:'Clôturée'},
+ {title:'Évaluer et régler les postes écran du service Comptabilité (sièges, écrans, repose-pieds)',site:'Bureaux / Admin',src:'Audit bureaux',owner:'Resp. admin. / HSE',priority:'Majeure',due:plusDays(-4),status:'En cours'},
+ {title:'Goulottes de câbles + suppression des multiprises en cascade (open-space siège)',site:'Bureaux / Admin',src:'REX',owner:'Services généraux',priority:'Standard',due:plusDays(20),status:'À faire'},
+ {title:'Revue charge de travail ADV avant campagne commerciale (repérage RPS)',site:'Bureaux / Admin',src:'Manuel',owner:'Direction commerciale',priority:'Majeure',due:plusDays(-9),status:'À faire'}
+];
+function isLate(a){return a.status!=='Clôturée'&&a.due&&new Date(a.due)<today}
+function pClass(p){return p==='Critique'?'b-bad':p==='Majeure'?'b-warn':p==='Standard'?'b-info':'b-good'}
+function renderDonut(){var tot=actions.length||1,done=actions.filter(function(a){return a.status==='Clôturée'}).length,late=actions.filter(isLate).length,doing=actions.filter(function(a){return a.status==='En cours'&&!isLate(a)}).length,todo=actions.filter(function(a){return a.status==='À faire'&&!isLate(a)}).length;var pd=Math.round(done/tot*100),pl=Math.round(late/tot*100),pm=100-pd-pl;$('#donut').style.background='conic-gradient(#15803d 0 '+pd+'%,#e9b44c '+pd+'% '+(pd+pm)+'%,#c2410c '+(pd+pm)+'% 100%)';$('#donePct').textContent=pd+'%';$('#actionStatus').innerHTML=[['Clôturées',pd,'#15803d'],['En cours / à faire',pm,'#e9b44c'],['En retard',pl,'#c2410c']].map(function(x){return '<div><div class="status-row"><span>'+x[0]+'</span><strong>'+x[1]+' %</strong></div><div class="progress"><span style="width:'+x[1]+'%;background:'+x[2]+'"></span></div></div>'}).join('');var lc=$('#lateCount');lc.style.display=late?'inline-block':'none';lc.textContent=late}
+function renderActions(){var fs=$('#filterSite').value,ft=$('#filterStatus').value,fsrc=$('#filterSrc').value;
+ var f=actions.filter(function(a){return (fs==='Tous les périmètres'||a.site===fs)&&(fsrc==='Toutes les sources'||a.src===fsrc)&&(ft==='Tous les statuts'||(ft==='En retard'?isLate(a):a.status===ft))});
+ $('#actionRows').innerHTML=f.length?f.map(function(a){var i=actions.indexOf(a),late=isLate(a);return '<tr><td><strong>'+a.title+'</strong>'+(late?' <span class="badge b-bad">EN RETARD</span>':'')+'</td><td>'+a.site+'</td><td><span class="badge b-gold">'+a.src+'</span></td><td>'+(a.owner||'À attribuer')+'</td><td><span class="badge '+pClass(a.priority)+'">'+a.priority+'</span></td><td>'+(a.due?a.due.split('-').reverse().join('/'):'—')+'</td><td><select class="select status-change" data-i="'+i+'" style="min-width:120px"><option '+(a.status==='À faire'?'selected':'')+'>À faire</option><option '+(a.status==='En cours'?'selected':'')+'>En cours</option><option '+(a.status==='Clôturée'?'selected':'')+'>Clôturée</option></select></td><td><button class="btn btn-danger btn-sm del-action" data-i="'+i+'">Suppr.</button></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">Aucune action pour ces filtres.</td></tr>';
+ $$('.status-change').forEach(function(s){s.addEventListener('change',function(e){actions[+e.target.dataset.i].status=e.target.value;renderActions();renderDonut();toast('Statut mis à jour')})});
+ $$('.del-action').forEach(function(b){b.addEventListener('click',function(e){actions.splice(+e.target.dataset.i,1);renderActions();renderDonut();toast('Action supprimée')})});
+ renderDonut()}
+$('#addAction').addEventListener('click',function(){var t=$('#actTitle').value.trim();if(!t){toast('Saisissez un intitulé d\u2019action');return}actions.unshift({title:t,site:$('#actSite').value,src:'Manuel',owner:$('#actOwner').value.trim(),priority:$('#actPriority').value,due:$('#actDue').value,status:'À faire'});$('#actTitle').value='';$('#actOwner').value='';renderActions();toast('Action ajoutée au plan Groupe')});
+['filterSite','filterStatus','filterSrc'].forEach(function(id){$('#'+id).addEventListener('change',renderActions)});
+function toCSV(rows){return rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(';')}).join('\n')}
+function download(name,content){var b=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function exportActionsCSV(){download('plan_actions_securite_lfd.csv',toCSV([['Action','Périmètre','Source','Responsable','Priorité','Échéance','Statut','En retard']].concat(actions.map(function(a){return [a.title,a.site,a.src,a.owner,a.priority,a.due,a.status,isLate(a)?'OUI':'Non']}))))}
+$('#exportActions').addEventListener('click',function(){exportActionsCSV();toast('Plan d\u2019actions exporté en CSV')});
+$('#exportAll').addEventListener('click',function(){exportActionsCSV();toast('Bilan exporté : plan d\u2019actions (CSV, ouvrable dans Excel)')});
+
+/* ---------- AUDITS génériques ---------- */
+function buildAudit(rowsId,items,prefix){$('#'+rowsId).innerHTML=items.map(function(x,i){return '<div class="audit-row"><div><strong>'+x[0]+'</strong><small>'+x[1]+'</small></div><select class="select ans-'+prefix+'" data-i="'+i+'"><option value="">Non évalué</option><option value="100">✅ Conforme</option><option value="50">⚠️ Partiellement conforme</option><option value="0">❌ Non conforme</option><option value="na">Non applicable</option></select></div>'}).join('')}
+function score(prefix,circleId,outId,levelId,adviceId,barId,ncId,pcId){var sels=$$('.ans-'+prefix);var vals=sels.map(function(s){return s.value}).filter(function(v){return v!==''&&v!=='na'}).map(Number);var nc=sels.filter(function(s){return s.value==='0'}).length;var pc=sels.filter(function(s){return s.value==='50'}).length;var sc=vals.length?Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length):0;var color='#c2410c',txt='Critique',adv='Des actions immédiates sont nécessaires.';if(!vals.length){txt='À compléter';adv='Renseignez les points de contrôle.';color='#9ca3af'}else if(sc>=90){color='#15803d';txt='Mature';adv='Maintenir le niveau et partager les bonnes pratiques.'}else if(sc>=75){color='#0f766e';txt='En progrès';adv='Cibler les écarts partiels et vérifier leur clôture.'}else if(sc>=60){color='#b45309';txt='À renforcer';adv='Formaliser un plan d\u2019actions priorisé avec échéances.'}$('#'+outId).textContent=sc+'%';$('#'+levelId).textContent=txt;$('#'+adviceId).textContent=adv;$('#'+ncId).textContent=nc;$('#'+pcId).textContent=pc;$('#'+circleId).style.background='conic-gradient('+color+' '+sc+'%,var(--line) '+sc+'% 100%)';var bar=$('#'+barId);bar.style.width=sc+'%';bar.style.background=color;return{score:sc,nc:nc}}
+function wireAudit(prefix,ids){$$('.ans-'+prefix).forEach(function(s){s.addEventListener('change',function(){score(prefix,ids[0],ids[1],ids[2],ids[3],ids[4],ids[5],ids[6])})})}
+function genActions(prefix,items,site,src){var n=0;$$('.ans-'+prefix).forEach(function(s,i){if(s.value==='0'||s.value==='50'){actions.unshift({title:(s.value==='0'?'Corriger : ':'Améliorer : ')+items[i][0]+' — '+items[i][1],site:site,src:src,owner:'',priority:s.value==='0'?'Majeure':'Standard',due:plusDays(s.value==='0'?21:45),status:'À faire'});n++}});renderActions();return n}
+
+var prodItems=[
+ ['Circulation interne & chariots','Séparation piétons / engins, marquage au sol, visibilité aux croisements, vitesse'],
+ ['Fours & risque thermique','Protections chaleur, gants adaptés, procédure d\u2019ouverture, brûlures'],
+ ['Machines & consignation (LOTOTO)','Protecteurs en place, arrêts d\u2019urgence testés, consignation changement d\u2019outil tracée'],
+ ['Poussières de farine & nettoyage','Aspiration adaptée (pas de soufflage), dépoussiérage, risque d\u2019explosion / ATEX maîtrisé'],
+ ['Risque chimique — nettoyage & désinfection','FDS à disposition, étiquetage des transvasements, EPI, stockage séparé'],
+ ['Manutention & TMS','Sacs de farine, racks, aides mécaniques, rotation sur postes répétitifs (diviseuse, façonnage)'],
+ ['Froid & chambres','Temps d\u2019exposition, vêtements froid, alarme homme enfermé, sols glissants'],
+ ['EPI & hygiène agroalimentaire','EPI adaptés et portés, charlotte / tenue : la règle hygiène ne doit jamais contredire la règle sécurité'],
+ ['Incendie & évacuation','Dégagements libres, moyens de secours accessibles, exercice réalisé, point de rassemblement connu'],
+ ['Accueil, formation & intérimaires','Accueil sécurité tracé, habilitations à jour, tutorat des nouveaux et intérimaires']];
+buildAudit('auditProdRows',prodItems,'prod');wireAudit('prod',['scoreCircleProd','scoreProd','levelProd','adviceProd','barProd','ncProd','pcProd']);
+$('#saveAuditProd').addEventListener('click',function(){var r=score('prod','scoreCircleProd','scoreProd','levelProd','adviceProd','barProd','ncProd','pcProd');var n=genActions('prod',prodItems,$('#apSite').value,'Audit production');toast('Audit production enregistré ('+r.score+' %) — '+n+' action(s) générée(s) au plan')});
+
+var adminItems=[
+ ['Poste écran','Écran à hauteur des yeux et à distance de bras, clavier / souris alignés, pas de travail prolongé sur portable seul'],
+ ['Siège & bureau','Siège réglable utilisé (hauteur, dossier, accoudoirs), pieds à plat ou repose-pieds, bureau dégagé'],
+ ['Éclairage & fatigue visuelle','Pas de reflet sur écran, éclairage suffisant, pause visuelle régulière (règle 20-8-2)'],
+ ['Câbles & chutes de plain-pied','Câbles sous goulottes, aucun câble en travers d\u2019un passage, circulations et escaliers dégagés'],
+ ['Rangement & archivage','Lourd en bas / léger en haut, escabeau disponible (jamais de chaise), cartons non empilés en hauteur instable'],
+ ['Bruit & concentration en open-space','Zones d\u2019appel / de concentration identifiées, casques disponibles, règles de vie partagées'],
+ ['Sédentarité & pauses','Pauses réelles prises, possibilité de se lever / marcher, réunions debout proposées'],
+ ['Charge de travail & RPS','Charge discutée en entretien, pics anticipés (paie, clôtures, campagnes), signaux faibles écoutés, déconnexion respectée'],
+ ['Télétravail','Poste à domicile auto-diagnostiqué, matériel fourni (écran, siège), isolement repéré par le manager'],
+ ['Risque électrique bureau','Pas de multiprises en cascade, chargeurs en bon état, aucun appareil personnel chauffant non autorisé'],
+ ['Incendie — bureaux','Issues et extincteurs dégagés et connus, exercice d\u2019évacuation suivi aussi par les bureaux'],
+ ['Déplacements & accueil','Consignes trajets / fatigue, accueil visiteurs orienté, registre et badge, PMR pris en compte']];
+buildAudit('auditAdminRows',adminItems,'adm');wireAudit('adm',['scoreCircleAdmin','scoreAdmin','levelAdmin','adviceAdmin','barAdmin','ncAdmin','pcAdmin']);
+$('#saveAuditAdmin').addEventListener('click',function(){var r=score('adm','scoreCircleAdmin','scoreAdmin','levelAdmin','adviceAdmin','barAdmin','ncAdmin','pcAdmin');var perim=$('#aaSite').value;var site=(perim.indexOf('Bureaux')>-1||perim.indexOf('Télétravail')>-1)?'Bureaux / Admin':perim.split(' — ')[0];var n=genActions('adm',adminItems,'Bureaux / Admin','Audit bureaux');toast('Audit bureaux enregistré ('+r.score+' %) — '+n+' action(s) générée(s) au plan')});
+
+/* RPS */
+var rpsQ=['Charge de travail perçue comme soutenable sur la durée','Autonomie réelle pour organiser ses tâches et ses pauses','Interruptions maîtrisées (sollicitations, urgences permanentes)','Reconnaissance et soutien du manager et des collègues','Clarté des priorités (on sait ce qui peut attendre)'];
+var rpsAns={};
+$('#rpsBox').innerHTML=rpsQ.map(function(q,i){return '<div class="rps-q"><p>'+(i+1)+'. '+q+'</p><div class="rps-opts" data-q="'+i+'">'+[0,1,2,3].map(function(v){return '<button data-v="'+v+'">'+v+'</button>'}).join('')+'</div></div>'}).join('');
+$$('.rps-opts').forEach(function(box){box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){box.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');rpsAns[+box.dataset.q]=+b.dataset.v;rpsCalc()})})});
+function rpsCalc(){var ks=Object.keys(rpsAns);if(ks.length<5){$('#rpsResult').textContent='Répondez aux 5 questions ('+ks.length+'/5)';return}var tot=ks.reduce(function(a,k){return a+rpsAns[k]},0);var pct=Math.round(tot/15*100);var txt,adv;if(pct>=75){txt='🟢 Climat favorable ('+pct+' %)';adv='Maintenir les pratiques, rester vigilant lors des pics d\u2019activité.'}else if(pct>=50){txt='🟠 Vigilance ('+pct+' %)';adv='Identifier le ou les items les plus bas et traiter en réunion de service sous 1 mois.'}else{txt='🔴 Alerte RPS ('+pct+' %)';adv='Ouvrir un échange collectif rapide, saisir la médecine du travail / le référent RPS et créer une action au plan.'}$('#rpsResult').textContent=txt;$('#rpsAdvice').textContent=adv}
+
+/* Admin risks cards */
+var risks=[
+ ['🦴','TMS & posture','Douleurs nuque, épaules, poignets : premier risque des métiers de bureau. Le réglage du poste règle la majorité des cas — avant tout achat.'],
+ ['👀','Fatigue visuelle','Écran trop haut, reflets, journées sans pause visuelle. Symptômes : maux de tête, yeux secs, baisse de concentration en fin de journée.'],
+ ['🧠','Risques psychosociaux','Charge mentale, pics non anticipés, injonctions contradictoires, isolement en télétravail. Se repèrent collectivement, jamais par surveillance individuelle.'],
+ ['🪑','Sédentarité','7 à 9 h assis par jour : facteur de risque cardiovasculaire et de TMS à part entière. La parade est organisationnelle : pauses, mouvement, réunions actives.'],
+ ['⚡','Chutes & électrique','Câbles en travers, multiprises en cascade, carton attrapé en grimpant sur une chaise : les accidents de bureau sont bêtes — et évitables.'],
+ ['🚗','Déplacements admin','Trajets inter-sites, rendez-vous, fatigue au volant : le risque routier concerne aussi les administratifs qui se déplacent entre les 4 sites.']];
+$('#adminRisks').innerHTML=risks.map(function(r){return '<article class="card"><div style="font-size:26px">'+r[0]+'</div><h3>'+r[1]+'</h3><p class="small muted">'+r[2]+'</p></article>'}).join('');
+
+/* ---------- SIGNALEMENT ---------- */
+var sigType='Situation dangereuse',sigSev='Moyenne',sigs=[];
+$$('#sigTypes .type-btn').forEach(function(b){b.addEventListener('click',function(){$$('#sigTypes .type-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sigType=b.dataset.t})});
+$$('#sigSev .chip').forEach(function(c){c.addEventListener('click',function(){$$('#sigSev .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');sigSev=c.dataset.s;$('#dangerFlag').classList.toggle('show',sigSev==='Grave et imminent')})});
+$('#publishSig').addEventListener('click',function(){var facts=$('#sigFacts').value.trim();if(!facts){toast('Décrivez les faits observés — c\u2019est le cœur du signalement');return}var s={type:sigType,site:$('#sigSite').value,zone:$('#sigZone').value.trim(),sev:sigSev,facts:facts,act:$('#sigAction').value.trim()};sigs.unshift(s);var sc=$('#sigCount');sc.style.display='inline-block';sc.textContent=sigs.length;
+ $('#sigList').innerHTML=sigs.map(function(x){return '<div class="sig-row"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+x.type+'</strong><span class="badge '+(x.sev==='Grave et imminent'||x.sev==='Élevée'?'b-bad':x.sev==='Moyenne'?'b-warn':'b-info')+'">'+x.sev+'</span></div><p class="small" style="margin:5px 0">'+x.facts+'</p><p class="small muted" style="margin:0">'+x.site+(x.zone?' • '+x.zone:'')+(x.act?' • Action immédiate : '+x.act:'')+'</p></div>'}).join('');
+ if($('#sigToAction').checked||sigSev==='Élevée'||sigSev==='Grave et imminent'){actions.unshift({title:'Traiter le signalement : '+facts.slice(0,90),site:s.site==='Bureaux / Siège'?'Bureaux / Admin':s.site,src:'Signalement',owner:'',priority:sigSev==='Grave et imminent'?'Critique':sigSev==='Élevée'?'Majeure':'Standard',due:plusDays(sigSev==='Grave et imminent'?3:14),status:'À faire'});renderActions()}
+ $('#sigFacts').value='';$('#sigZone').value='';$('#sigAction').value='';toast('Signalement enregistré — merci, c\u2019est comme ça qu\u2019on évite l\u2019accident')});
+
+/* ---------- REX ---------- */
+$('#publishRex').addEventListener('click',function(){var f=$('#rexFacts').value.trim(),m=$('#rexMeasure').value.trim();if(!f||!m){toast('Complétez les faits et la mesure à partager');return}var el=document.createElement('div');el.className='notice';el.innerHTML='<strong>'+$('#rexType').value+' — '+$('#rexSite').value+'</strong><p>'+f+'</p>'+($('#rexCause').value.trim()?'<p><b>Causes :</b> '+$('#rexCause').value.trim()+'</p>':'')+'<p><b>Mesure partagée :</b> '+m+'</p><small class="muted">Diffusé à tous les sites + bureaux</small>';$('#rexList').prepend(el);actions.unshift({title:'Déployer la mesure REX : '+m.slice(0,80),site:'Groupe',src:'REX',owner:'',priority:'Majeure',due:plusDays(30),status:'À faire'});renderActions();['rexFacts','rexCause','rexMeasure'].forEach(function(id){$('#'+id).value=''});toast('REX publié au niveau Groupe + action de déploiement créée')});
+
+/* ---------- PREVENTION : calendrier + check-list manager ---------- */
+var cal=[['Janvier','Postes de travail','Campagne de réglage des postes écran — nouveaux arrivants et services non encore évalués.'],['Février','Charge mentale','Revue des pics à venir (clôtures, inventaires) et lissage des charges.'],['Mars','Mouvement','Défi « escaliers & pauses actives » inter-services, production et bureaux ensemble.'],['Avril','Environnement','Tour des bureaux : câbles, circulations, archivage, multiprises.'],['Mai','RPS','Point collectif RPS par service (grille 5 signaux) + plan d\u2019action si alerte.'],['Juin','Chaleur','Bureaux comme ateliers : hydratation, ventilation, horaires des pics de chaleur.'],['Juillet','Déconnexion','Rappel droit à la déconnexion avant les congés, relais organisés.'],['Septembre','Rentrée','Accueil sécurité des nouveaux administratifs : poste réglé dès le jour J.'],['Octobre','Santé','Relais Octobre Rose + semaine de la QVT : ateliers posture et fatigue visuelle.'],['Novembre','Télétravail','Auto-diagnostics des postes à domicile, dotation matériel manquant.'],['Décembre','Bilan','Bilan annuel prévention admin au comité sécurité Groupe, objectifs N+1.'],['Toute l\u2019année','Signalement','Tout salarié de bureau peut signaler (onglet Signalement → « Risque bureau »).']];
+$('#calGrid').innerHTML=cal.map(function(c){return '<article class="card"><div class="month">'+c[0]+' — '+c[1]+'</div><p class="small" style="margin:6px 0 0">'+c[2]+'</p></article>'}).join('');
+var mgr=['Chaque poste de mon service est réglé (écran, siège, pieds) — y compris les derniers arrivés','Les pics de charge du trimestre sont identifiés et discutés avec l\u2019équipe','Les pauses sont réellement prises — et je donne l\u2019exemple','Aucun câble ne traverse un passage, aucune circulation n\u2019est encombrée','Les télétravailleurs ont été contactés ce mois-ci (isolement, poste, charge)','Un signal faible (fatigue, irritabilité, arrêts courts) a été écouté, pas minimisé'];
+$('#managerCheck').innerHTML=mgr.map(function(m,i){return '<label class="check"><input type="checkbox" class="mgr-check"> <span>'+m+'</span></label>'}).join('');
+$$('.mgr-check').forEach(function(c){c.addEventListener('change',function(){var n=$$('.mgr-check').filter(function(x){return x.checked}).length;if(n===mgr.length)toast('Check-list manager complète — bel exemple pour le service 👏')})});
+
+/* ---------- INDICATEURS ---------- */
+var metricData={tf:{t:'Taux de fréquence — production',v:[8.1,11.2,15.4,9.2],max:18,c:'#0f766e',u:''},tg:{t:'Taux de gravité — production',v:[.24,.41,.63,.31],max:.75,c:'#1d4ed8',u:''},audit:{t:'Audits réalisés (%)',v:[95,84,69,91],max:100,c:'#c98a1b',u:' %'},admin:{t:'Postes administratifs évalués (%)',v:[62,41,28,55],max:100,c:'#0f766e',u:' %'},closure:{t:'Actions clôturées (%)',v:[87,72,58,81],max:100,c:'#b45309',u:' %'}};
+var metricNames=['Les Achards','Bassou','Sainte-Marie','Bourg-de-Péage'];
+function renderMetric(k){var d=metricData[k];$('#metricChart').innerHTML='<h3>'+d.t+'</h3><div class="bar-chart" style="height:250px">'+d.v.map(function(v,i){return '<div class="bar-group"><div class="bar" style="height:'+(v/d.max*100)+'%;width:52%;background:'+d.c+'" title="'+fmt(v,2)+d.u+'"></div><label>'+metricNames[i]+'</label></div>'}).join('')+'</div><p class="small muted" style="margin-top:26px">Survolez / touchez les barres pour la valeur. Données de démonstration.</p>';$$('#metricButtons button').forEach(function(b){b.className='btn '+(b.dataset.metric===k?'btn-gold':'btn-ghost')})}
+$$('#metricButtons button').forEach(function(b){b.addEventListener('click',function(){renderMetric(b.dataset.metric)})});
+
+/* ---------- INIT ---------- */
+var tlabel=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#todayLabel').textContent=tlabel;
+['apDate','aaDate'].forEach(function(id){$('#'+id).value=dstr(today)});$('#actDue').value=plusDays(14);
+renderActions();renderMetric('tf');
+})();
+</script>
+</body>
+</html>
