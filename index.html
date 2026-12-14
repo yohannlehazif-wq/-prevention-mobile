@@ -60,6 +60,8 @@ a{color:var(--teal)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
 .card h3{font-size:16px;margin-bottom:6px}
 .grid{display:grid;gap:14px}
+.grid>*{min-width:0}
+.form-grid.form-2col{grid-template-columns:1fr 1fr}
 .btn{border:0;border-radius:11px;padding:10px 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:#a87614}
 .btn-teal{background:var(--teal);color:#fff}
@@ -161,6 +163,32 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
 .rps-opts button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .footer-note{margin-top:26px;padding:16px;border-radius:14px;background:var(--panel);border:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
 
+/* PIÈCES JOINTES — INFO FLASH */
+.attach-zone{border:2px dashed var(--gold);background:var(--panel2);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;display:grid;gap:3px;justify-items:center;transition:background .15s,border-color .15s}
+.attach-zone:hover,.attach-zone:focus-visible{background:var(--gold-soft)}
+.attach-zone.drag{background:var(--gold-soft);border-color:var(--teal);border-style:solid}
+.attach-zone .attach-ico{font-size:28px;line-height:1}
+.attach-link-row{display:flex;gap:8px;margin-top:8px}
+.attach-link-row .input{flex:1;min-width:0}
+.attach-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.attach-item{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel);min-width:0}
+#flashList{grid-template-columns:minmax(0,1fr)}
+.attach-thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.attach-file-ico{width:52px;height:52px;border-radius:9px;background:var(--gold-soft);display:grid;place-items:center;font-size:23px;flex:none}
+.attach-meta{flex:1;min-width:0}
+.attach-meta strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attach-meta span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attach-remove{flex:none}
+.flash-atts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.flash-att-img{display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);max-width:220px;text-decoration:none}
+.flash-att-img img{display:block;width:100%;height:140px;object-fit:cover}
+.flash-att-img span{display:block;font-size:11.5px;padding:5px 8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--panel)}
+.flash-att-file{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--text);text-decoration:none;max-width:100%}
+.flash-att-file:hover{border-color:var(--gold)}
+.flash-att-file span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash-att-file small{color:var(--muted);font-weight:600;white-space:nowrap}
+@media(max-width:560px){.attach-link-row{flex-direction:column}.flash-att-img{max-width:100%;width:100%}}
+
 /* PILOTAGE (cycle, socle, convictions) */
 .constat{grid-template-columns:repeat(3,1fr)}
 .constat .num{font-family:'Archivo';font-weight:900;font-size:28px;color:var(--gold)}
@@ -194,7 +222,7 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
  .topbar{position:static;padding:13px 14px}
  .content{padding:14px 14px 34px}
  .kpis{grid-template-columns:repeat(2,1fr)}
- .form-grid,.big-types,.cal,.risk-grid{grid-template-columns:1fr}
+ .form-grid,.form-grid.form-2col,.big-types,.cal,.risk-grid{grid-template-columns:1fr}
  .sites-grid,.pillars{grid-template-columns:1fr}
  .audit-row{grid-template-columns:1fr}
  .donut-wrap{grid-template-columns:1fr}
@@ -333,7 +361,7 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
         <button class="type-btn" data-t="Risque bureau / admin"><span class="t-ico">🗂</span>Risque bureau</button>
         <button class="type-btn" data-t="Idée d'amélioration"><span class="t-ico">💡</span>Idée d'amélioration</button>
       </div>
-      <div class="grid form-grid" style="margin-top:16px;grid-template-columns:1fr 1fr">
+      <div class="grid form-grid form-2col" style="margin-top:16px">
         <div class="field"><label>Site</label><select id="sigSite" class="select"><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Siège</option></select></div>
         <div class="field"><label>Zone précise</label><input id="sigZone" class="input" placeholder="Ex. Ligne 2, four n°3, open-space compta…"></div>
       </div>
@@ -421,7 +449,7 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
 
   <div class="grid rex-grid">
     <article class="card"><h3>📤 Publier une info flash</h3>
-      <div class="grid form-grid" style="grid-template-columns:1fr 1fr;margin-top:6px">
+      <div class="grid form-grid form-2col" style="margin-top:6px">
         <div class="field"><label>Site émetteur</label><select id="flashSite" class="select"><option>Coordination Groupe (Les Achards)</option><option>Les Achards</option><option>Bassou</option><option>Sainte-Marie-aux-Chênes</option><option>Bourg-de-Péage</option><option>Bureaux / Admin</option></select></div>
         <div class="field"><label>Destinataires</label><select id="flashDest" class="select"><option>Tous les sites + bureaux</option><option>Sites de production uniquement</option><option>Bureaux uniquement</option><option>Coordinateurs de site uniquement</option></select></div>
         <div class="field"><label>Type d'info</label><select id="flashType" class="select"><option>Alerte sécurité</option><option>Vigilance / prévention</option><option>Bonne pratique à partager</option><option>Information Groupe</option><option>Levée d'alerte</option></select></div>
@@ -429,9 +457,23 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
       </div>
       <div class="field" style="margin-top:10px"><label>Titre de l'info flash</label><input id="flashTitle" class="input" placeholder="Ex. Vigilance : sols glissants sur les quais ce matin"></div>
       <div class="field" style="margin-top:10px"><label>Message — les faits, ce qu'il faut faire, pour quand</label><textarea id="flashMsg" class="textarea" placeholder="Ex. Sol glissant signalé à l'expédition suite au gel. Salage en cours sur le site. Merci à chaque site de vérifier ses accès et quais, et de remonter sa situation avant 11 h."></textarea></div>
+      <div class="field" style="margin-top:12px"><label>Pièces jointes — photos, documents, liens trouvés en ligne</label>
+        <div id="flashAttachZone" class="attach-zone" tabindex="0" role="button" aria-label="Ajouter des pièces jointes : cliquez pour parcourir, glissez-déposez des fichiers, ou collez une photo ou un document avec Ctrl+V">
+          <span class="attach-ico" aria-hidden="true">📎</span>
+          <strong>Glissez-déposez ou collez (Ctrl+V) vos photos et documents ici</strong>
+          <span class="small muted">ou cliquez pour parcourir — photos du terrain, captures d'écran, PDF, Word, Excel… (10 fichiers max, 20 Mo par fichier)</span>
+        </div>
+        <input type="file" id="flashFiles" multiple style="display:none" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.odt,.ods,.odp" aria-label="Choisir des fichiers à joindre">
+        <div class="attach-link-row">
+          <input id="flashLinkUrl" class="input" type="url" inputmode="url" placeholder="Ou collez le lien d'un document / article trouvé en ligne (https://…)">
+          <button class="btn btn-ghost" id="addFlashLink">🔗 Ajouter le lien</button>
+        </div>
+        <div id="flashAttachList" class="attach-list" aria-live="polite"></div>
+        <p class="small muted" style="margin:8px 0 0">Astuce : copiez une image ou un fichier (clic droit → Copier, ou capture d'écran), puis collez-le directement dans cette page avec Ctrl+V — il se joindra à l'info flash. Les pièces jointes s'affichent dans le fil ci-dessous dès la diffusion.</p>
+      </div>
       <label class="check" style="margin-top:12px"><input type="checkbox" id="flashToAction" checked> <span>Créer aussi une action de vérification au plan d'actions Groupe (recommandé pour les niveaux Critique et Haute)</span></label>
       <button class="btn btn-gold" id="publishFlash" style="width:100%;margin-top:14px;font-size:16px">⚡ Diffuser l'info flash à tous les sites</button>
-      <p class="small muted" style="margin-top:10px">Dans cette version de démonstration, la diffusion est immédiate dans la session ouverte : le fil ci-dessous et le tableau de bord se mettent à jour en direct. En production, chaque flash partirait en notification (mobile / e-mail / messagerie d'entreprise) aux coordinateurs de site, avec accusés de réception suivis par le Coordinateur Groupe.</p>
+      <p class="small muted" style="margin-top:10px">Dans cette version de démonstration, la diffusion est immédiate dans la session ouverte : le fil ci-dessous (pièces jointes comprises — photos affichées, documents téléchargeables, liens cliquables) et le tableau de bord se mettent à jour en direct. Les fichiers joints restent dans la session et ne sont pas conservés après fermeture de la page. En production, chaque flash partirait en notification (mobile / e-mail / messagerie d'entreprise) aux coordinateurs de site, avec accusés de réception suivis par le Coordinateur Groupe.</p>
     </article>
 
     <article class="card"><h3>Relais dans chaque site — l'appropriation par les coordinateurs de site</h3>
@@ -506,7 +548,7 @@ th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.
 
   <article class="card" style="margin-top:14px"><h3>Aperçu — synthèse CSSCT générée depuis les données de la session</h3><div id="cssctSummary" style="margin-top:8px"></div></article>
 
-  <div class="footer-note">Données de démonstration : les indicateurs et exemples affichés sont fictifs et ne sont pas des données de La Fournée Dorée. Les saisies de cette session (signalements, actions, infos flash) alimentent les extractions, mais ne sont pas conservées après fermeture de la page.</div>
+  <div class="footer-note">Données de démonstration : les indicateurs et exemples affichés sont fictifs et ne sont pas des données de La Fournée Dorée. Les saisies de cette session (signalements, actions, infos flash et leurs pièces jointes) alimentent les extractions, mais ne sont pas conservées après fermeture de la page.</div>
 </section>
 
 
@@ -582,7 +624,7 @@ function pClass(p){return p==='Critique'?'b-bad':p==='Majeure'?'b-warn':p==='Sta
 function renderDonut(){var tot=actions.length||1,done=actions.filter(function(a){return a.status==='Clôturée'}).length,late=actions.filter(isLate).length,doing=actions.filter(function(a){return a.status==='En cours'&&!isLate(a)}).length,todo=actions.filter(function(a){return a.status==='À faire'&&!isLate(a)}).length;var pd=Math.round(done/tot*100),pl=Math.round(late/tot*100),pm=100-pd-pl;$('#donut').style.background='conic-gradient(#15803d 0 '+pd+'%,#e9b44c '+pd+'% '+(pd+pm)+'%,#c2410c '+(pd+pm)+'% 100%)';$('#donePct').textContent=pd+'%';$('#actionStatus').innerHTML=[['Clôturées',pd,'#15803d'],['En cours / à faire',pm,'#e9b44c'],['En retard',pl,'#c2410c']].map(function(x){return '<div><div class="status-row"><span>'+x[0]+'</span><strong>'+x[1]+' %</strong></div><div class="progress"><span style="width:'+x[1]+'%;background:'+x[2]+'"></span></div></div>'}).join('');var lc=$('#lateCount');lc.style.display=late?'inline-block':'none';lc.textContent=late}
 function renderActions(){var fs=$('#filterSite').value,ft=$('#filterStatus').value,fsrc=$('#filterSrc').value;
  var f=actions.filter(function(a){return (fs==='Tous les périmètres'||a.site===fs)&&(fsrc==='Toutes les sources'||a.src===fsrc)&&(ft==='Tous les statuts'||(ft==='En retard'?isLate(a):a.status===ft))});
- $('#actionRows').innerHTML=f.length?f.map(function(a){var i=actions.indexOf(a),late=isLate(a);return '<tr><td><strong>'+a.title+'</strong>'+(late?' <span class="badge b-bad">EN RETARD</span>':'')+'</td><td>'+a.site+'</td><td><span class="badge b-gold">'+a.src+'</span></td><td>'+(a.owner||'À attribuer')+'</td><td><span class="badge '+pClass(a.priority)+'">'+a.priority+'</span></td><td>'+(a.due?a.due.split('-').reverse().join('/'):'—')+'</td><td><select class="select status-change" data-i="'+i+'" style="min-width:120px"><option '+(a.status==='À faire'?'selected':'')+'>À faire</option><option '+(a.status==='En cours'?'selected':'')+'>En cours</option><option '+(a.status==='Clôturée'?'selected':'')+'>Clôturée</option></select></td><td><button class="btn btn-danger btn-sm del-action" data-i="'+i+'">Suppr.</button></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">Aucune action pour ces filtres.</td></tr>';
+ $('#actionRows').innerHTML=f.length?f.map(function(a){var i=actions.indexOf(a),late=isLate(a);return '<tr><td><strong>'+escHtml(a.title)+'</strong>'+(late?' <span class="badge b-bad">EN RETARD</span>':'')+'</td><td>'+escHtml(a.site)+'</td><td><span class="badge b-gold">'+escHtml(a.src)+'</span></td><td>'+escHtml(a.owner||'À attribuer')+'</td><td><span class="badge '+pClass(a.priority)+'">'+a.priority+'</span></td><td>'+(a.due?a.due.split('-').reverse().join('/'):'—')+'</td><td><select class="select status-change" data-i="'+i+'" style="min-width:120px"><option '+(a.status==='À faire'?'selected':'')+'>À faire</option><option '+(a.status==='En cours'?'selected':'')+'>En cours</option><option '+(a.status==='Clôturée'?'selected':'')+'>Clôturée</option></select></td><td><button class="btn btn-danger btn-sm del-action" data-i="'+i+'">Suppr.</button></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">Aucune action pour ces filtres.</td></tr>';
  $$('.status-change').forEach(function(s){s.addEventListener('change',function(e){actions[+e.target.dataset.i].status=e.target.value;renderActions();renderDonut();toast('Statut mis à jour')})});
  $$('.del-action').forEach(function(b){b.addEventListener('click',function(e){actions.splice(+e.target.dataset.i,1);renderActions();renderDonut();toast('Action supprimée')})});
  renderDonut();renderCssct()}
@@ -652,12 +694,12 @@ var sigType='Situation dangereuse',sigSev='Moyenne',sigs=[];
 $$('#sigTypes .type-btn').forEach(function(b){b.addEventListener('click',function(){$$('#sigTypes .type-btn').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sigType=b.dataset.t})});
 $$('#sigSev .chip').forEach(function(c){c.addEventListener('click',function(){$$('#sigSev .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');sigSev=c.dataset.s;$('#dangerFlag').classList.toggle('show',sigSev==='Grave et imminent')})});
 $('#publishSig').addEventListener('click',function(){var facts=$('#sigFacts').value.trim();if(!facts){toast('Décrivez les faits observés — c\u2019est le cœur du signalement');return}var s={type:sigType,site:$('#sigSite').value,zone:$('#sigZone').value.trim(),sev:sigSev,facts:facts,act:$('#sigAction').value.trim()};sigs.unshift(s);var sc=$('#sigCount');sc.style.display='inline-block';sc.textContent=sigs.length;
- $('#sigList').innerHTML=sigs.map(function(x){return '<div class="sig-row"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+x.type+'</strong><span class="badge '+(x.sev==='Grave et imminent'||x.sev==='Élevée'?'b-bad':x.sev==='Moyenne'?'b-warn':'b-info')+'">'+x.sev+'</span></div><p class="small" style="margin:5px 0">'+x.facts+'</p><p class="small muted" style="margin:0">'+x.site+(x.zone?' • '+x.zone:'')+(x.act?' • Action immédiate : '+x.act:'')+'</p></div>'}).join('');
+ $('#sigList').innerHTML=sigs.map(function(x){return '<div class="sig-row"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+escHtml(x.type)+'</strong><span class="badge '+(x.sev==='Grave et imminent'||x.sev==='Élevée'?'b-bad':x.sev==='Moyenne'?'b-warn':'b-info')+'">'+x.sev+'</span></div><p class="small" style="margin:5px 0">'+escHtml(x.facts)+'</p><p class="small muted" style="margin:0">'+escHtml(x.site)+(x.zone?' • '+escHtml(x.zone):'')+(x.act?' • Action immédiate : '+escHtml(x.act):'')+'</p></div>'}).join('');
  if($('#sigToAction').checked||sigSev==='Élevée'||sigSev==='Grave et imminent'){actions.unshift({title:'Traiter le signalement : '+facts.slice(0,90),site:s.site==='Bureaux / Siège'?'Bureaux / Admin':s.site,src:'Signalement',owner:'',priority:sigSev==='Grave et imminent'?'Critique':sigSev==='Élevée'?'Majeure':'Standard',due:plusDays(sigSev==='Grave et imminent'?3:14),status:'À faire'});renderActions()}
  $('#sigFacts').value='';$('#sigZone').value='';$('#sigAction').value='';toast('Signalement enregistré — merci, c\u2019est comme ça qu\u2019on évite l\u2019accident')});
 
 /* ---------- REX ---------- */
-$('#publishRex').addEventListener('click',function(){var f=$('#rexFacts').value.trim(),m=$('#rexMeasure').value.trim();if(!f||!m){toast('Complétez les faits et la mesure à partager');return}var el=document.createElement('div');el.className='notice';el.innerHTML='<strong>'+$('#rexType').value+' — '+$('#rexSite').value+'</strong><p>'+f+'</p>'+($('#rexCause').value.trim()?'<p><b>Causes :</b> '+$('#rexCause').value.trim()+'</p>':'')+'<p><b>Mesure partagée :</b> '+m+'</p><small class="muted">Diffusé à tous les sites + bureaux</small>';$('#rexList').prepend(el);actions.unshift({title:'Déployer la mesure REX : '+m.slice(0,80),site:'Groupe',src:'REX',owner:'',priority:'Majeure',due:plusDays(30),status:'À faire'});renderActions();['rexFacts','rexCause','rexMeasure'].forEach(function(id){$('#'+id).value=''});toast('REX publié au niveau Groupe + action de déploiement créée')});
+$('#publishRex').addEventListener('click',function(){var f=$('#rexFacts').value.trim(),m=$('#rexMeasure').value.trim();if(!f||!m){toast('Complétez les faits et la mesure à partager');return}var el=document.createElement('div');el.className='notice';el.innerHTML='<strong>'+escHtml($('#rexType').value)+' — '+escHtml($('#rexSite').value)+'</strong><p>'+escHtml(f)+'</p>'+($('#rexCause').value.trim()?'<p><b>Causes :</b> '+escHtml($('#rexCause').value.trim())+'</p>':'')+'<p><b>Mesure partagée :</b> '+escHtml(m)+'</p><small class="muted">Diffusé à tous les sites + bureaux</small>';$('#rexList').prepend(el);actions.unshift({title:'Déployer la mesure REX : '+m.slice(0,80),site:'Groupe',src:'REX',owner:'',priority:'Majeure',due:plusDays(30),status:'À faire'});renderActions();['rexFacts','rexCause','rexMeasure'].forEach(function(id){$('#'+id).value=''});toast('REX publié au niveau Groupe + action de déploiement créée')});
 
 /* ---------- PREVENTION : calendrier + check-list manager ---------- */
 var cal=[['Janvier','Postes de travail','Campagne de réglage des postes écran — nouveaux arrivants et services non encore évalués.'],['Février','Charge mentale','Revue des pics à venir (clôtures, inventaires) et lissage des charges.'],['Mars','Mouvement','Défi « escaliers & pauses actives » inter-services, production et bureaux ensemble.'],['Avril','Environnement','Tour des bureaux : câbles, circulations, archivage, multiprises.'],['Mai','RPS','Point collectif RPS par service (grille 5 signaux) + plan d\u2019action si alerte.'],['Juin','Chaleur','Bureaux comme ateliers : hydratation, ventilation, horaires des pics de chaleur.'],['Juillet','Déconnexion','Rappel droit à la déconnexion avant les congés, relais organisés.'],['Septembre','Rentrée','Accueil sécurité des nouveaux administratifs : poste réglé dès le jour J.'],['Octobre','Santé','Relais Octobre Rose + semaine de la QVT : ateliers posture et fatigue visuelle.'],['Novembre','Télétravail','Auto-diagnostics des postes à domicile, dotation matériel manquant.'],['Décembre','Bilan','Bilan annuel prévention admin au comité sécurité Groupe, objectifs N+1.'],['Toute l\u2019année','Signalement','Tout salarié de bureau peut signaler (onglet Signalement → « Risque bureau »).']];
@@ -680,26 +722,83 @@ var flashes=[
  {site:'Bureaux / Admin',type:'Bonne pratique à partager',level:'Info',title:'Bonne pratique bureaux : goulottes de câbles déployées au siège',msg:'Les cheminements de câbles de l\u2019open-space du siège sont passés sous goulottes et les multiprises en cascade supprimées. Le retour des équipes est positif : la démarche est proposée aux bureaux des autres sites via le plan d\u2019actions.',dest:'Tous les sites + bureaux',time:'Hier — 11:02',acks:'Accusés : 4/4 sites • Retours : 2 sites intéressés'}
 ];
 function levelBadge(l){return l==='Critique'?'b-bad':l==='Haute'?'b-warn':'b-info'}
-function flashHTML(x){return '<div class="sig-row" style="margin-bottom:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><strong>'+x.title+'</strong><span class="badge '+levelBadge(x.level)+'">'+x.level+'</span></div><p class="small" style="margin:5px 0">'+x.msg+'</p><p class="small muted" style="margin:0"><span class="badge b-gold">'+x.type+'</span> Émetteur : '+x.site+' • '+x.time+' • Diffusion : '+x.dest+'<br>'+x.acks+'</p></div>'}
+function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmtSize(n){if(!n&&n!==0)return'';if(n<1024)return n+' o';if(n<1048576)return Math.round(n/1024)+' Ko';return fmt(n/1048576,1)+' Mo'}
+function fileIcon(a){if(a.kind==='link')return'🔗';var t=(a.type||'')+' '+(a.name||'').toLowerCase();if(t.indexOf('pdf')>-1)return'📕';if(/sheet|excel|\.xls|\.csv|\.ods/.test(t))return'📗';if(/word|document|\.doc|\.odt|\.txt/.test(t))return'📘';if(/presentation|powerpoint|\.ppt|\.odp/.test(t))return'📙';return'📄'}
+function attachmentsHTML(atts){if(!atts||!atts.length)return'';return '<div class="flash-atts">'+atts.map(function(a){
+ if(a.kind==='image')return '<a class="flash-att-img" href="'+a.url+'" target="_blank" rel="noopener" title="Ouvrir la photo en grand"><img src="'+a.url+'" alt="'+escHtml(a.name)+'"><span>🖼️ '+escHtml(a.name)+(a.size?' • '+fmtSize(a.size):'')+'</span></a>';
+ if(a.kind==='link')return '<a class="flash-att-file" href="'+escHtml(a.url)+'" target="_blank" rel="noopener">🔗 <span>'+escHtml(a.name)+'</span> <small>'+escHtml(a.host||'')+' ↗</small></a>';
+ return '<a class="flash-att-file" href="'+a.url+'" download="'+escHtml(a.name)+'">'+fileIcon(a)+' <span>'+escHtml(a.name)+'</span>'+(a.size?' <small>'+fmtSize(a.size)+' • télécharger</small>':'')+'</a>'}).join('')+'</div>'}
+function flashHTML(x){return '<div class="sig-row" style="margin-bottom:0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><strong>'+escHtml(x.title)+'</strong><span class="badge '+levelBadge(x.level)+'">'+x.level+'</span></div><p class="small" style="margin:5px 0">'+escHtml(x.msg)+'</p>'+attachmentsHTML(x.atts)+'<p class="small muted" style="margin:8px 0 0"><span class="badge b-gold">'+escHtml(x.type)+'</span> Émetteur : '+escHtml(x.site)+' • '+x.time+' • Diffusion : '+escHtml(x.dest)+'<br>'+x.acks+'</p></div>'}
+
+/* Pièces jointes en attente de diffusion (session uniquement) */
+var pendingAtts=[],MAX_ATTS=10,MAX_ATT_SIZE=20*1048576;
+function renderPendingAtts(){var box=$('#flashAttachList');if(!box)return;
+ box.innerHTML=pendingAtts.map(function(a,i){var visual=a.kind==='image'?'<img class="attach-thumb" src="'+a.url+'" alt="">':'<span class="attach-file-ico" aria-hidden="true">'+fileIcon(a)+'</span>';
+  var sub=a.kind==='link'?a.url:((a.type||'Fichier')+(a.size?' • '+fmtSize(a.size):''));
+  return '<div class="attach-item">'+visual+'<div class="attach-meta"><strong>'+escHtml(a.name)+'</strong><span>'+escHtml(sub)+'</span></div><button class="btn btn-danger btn-sm attach-remove" data-att-i="'+i+'" aria-label="Retirer '+escHtml(a.name)+'">✕ Retirer</button></div>'}).join('');
+ $$('.attach-remove').forEach(function(b){b.addEventListener('click',function(){var a=pendingAtts.splice(+b.dataset.attI,1)[0];if(a&&a.kind!=='link')URL.revokeObjectURL(a.url);renderPendingAtts()})})}
+function addFlashFiles(fileList){var files=Array.prototype.slice.call(fileList||[]);if(!files.length)return;var added=0;
+ files.forEach(function(f){
+  if(pendingAtts.length>=MAX_ATTS){toast('Maximum '+MAX_ATTS+' pièces jointes par info flash');return}
+  if(f.size>MAX_ATT_SIZE){toast('« '+f.name+' » dépasse 20 Mo — fichier non joint');return}
+  var dup=pendingAtts.some(function(a){return a.name===f.name&&a.size===f.size});
+  if(dup)return;
+  pendingAtts.push({kind:(f.type&&f.type.indexOf('image/')===0)?'image':'file',name:f.name||'Document collé',size:f.size,type:f.type||'',url:URL.createObjectURL(f)});added++});
+ renderPendingAtts();
+ if(added)toast(added+' pièce(s) jointe(s) à l\u2019info flash 📎')}
+function addFlashLink(raw){var v=String(raw||'').trim();if(!v){toast('Collez d\u2019abord le lien du document ou de l\u2019article');return}
+ if(!/^https?:\/\//i.test(v))v='https://'+v;
+ var u;try{u=new URL(v)}catch(e){toast('Ce lien ne semble pas valide — vérifiez l\u2019adresse collée');return}
+ if(u.protocol!=='http:'&&u.protocol!=='https:'){toast('Seuls les liens http(s) peuvent être joints');return}
+ if(pendingAtts.length>=MAX_ATTS){toast('Maximum '+MAX_ATTS+' pièces jointes par info flash');return}
+ if(pendingAtts.some(function(a){return a.kind==='link'&&a.url===u.href})){toast('Ce lien est déjà joint');return}
+ var path=decodeURIComponent(u.pathname||'').replace(/\/+$/,'');
+ var name=path&&path!=='/'?path.split('/').pop():u.hostname;
+ pendingAtts.push({kind:'link',name:name||u.hostname,host:u.hostname,url:u.href});renderPendingAtts();
+ $('#flashLinkUrl').value='';toast('Lien joint à l\u2019info flash 🔗')}
+(function(){var zone=$('#flashAttachZone'),picker=$('#flashFiles');if(!zone||!picker)return;
+ zone.addEventListener('click',function(){picker.click()});
+ zone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();picker.click()}});
+ picker.addEventListener('change',function(){addFlashFiles(picker.files);picker.value=''});
+ ['dragenter','dragover'].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.add('drag')})});
+ ['dragleave','drop'].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.remove('drag')})});
+ zone.addEventListener('drop',function(e){var dt=e.dataTransfer;if(!dt)return;
+  if(dt.files&&dt.files.length){addFlashFiles(dt.files);return}
+  var uri=dt.getData('text/uri-list')||dt.getData('text/plain');
+  if(uri&&/^https?:\/\//i.test(uri.trim()))addFlashLink(uri.trim())});
+ $('#addFlashLink').addEventListener('click',function(){addFlashLink($('#flashLinkUrl').value)});
+ $('#flashLinkUrl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addFlashLink(e.target.value)}});
+ /* Coller (Ctrl+V) une photo / un fichier copié, ou un lien dans la zone */
+ document.addEventListener('paste',function(e){
+  var page=$('#flash');if(!page||!page.classList.contains('active'))return;
+  var cd=e.clipboardData;if(!cd)return;
+  if(cd.files&&cd.files.length){e.preventDefault();addFlashFiles(cd.files);return}
+  if(document.activeElement===zone){var txt=(cd.getData('text/plain')||'').trim();
+   if(/^https?:\/\/\S+$/i.test(txt)){e.preventDefault();addFlashLink(txt)}
+   else if(txt){toast('Collez un lien (https://…) ou une image / un fichier copié')}}});
+})();
 function renderFlashes(){var list=$('#flashList');if(list){list.innerHTML=flashes.length?flashes.map(flashHTML).join(''):'<p class="empty">Aucune info flash pour l\u2019instant.</p>'}
- var dash=$('#dashFlash');if(dash){dash.innerHTML=flashes.slice(0,3).map(function(x){return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong class="small">'+x.title+'</strong><span class="badge '+levelBadge(x.level)+'">'+x.level+'</span></div><p class="small muted" style="margin:3px 0 0">'+x.site+' • '+x.time+'</p></div>'}).join('')}
+ var dash=$('#dashFlash');if(dash){dash.innerHTML=flashes.slice(0,3).map(function(x){return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong class="small">'+escHtml(x.title)+'</strong><span class="badge '+levelBadge(x.level)+'">'+x.level+'</span></div><p class="small muted" style="margin:3px 0 0">'+escHtml(x.site)+' • '+x.time+((x.atts&&x.atts.length)?' • 📎 '+x.atts.length+' pièce(s) jointe(s)':'')+'</p></div>'}).join('')}
  var fc=$('#flashCount');if(fc){fc.style.display=flashes.length?'inline-block':'none';fc.textContent=flashes.length}
  renderCssct()}
 $('#publishFlash').addEventListener('click',function(){var title=$('#flashTitle').value.trim(),msg=$('#flashMsg').value.trim();if(!title||!msg){toast('Donnez un titre et un message à l\u2019info flash');return}
  var level=$('#flashLevel').value;
- var f={site:$('#flashSite').value,type:$('#flashType').value,level:level,title:title,msg:msg,dest:$('#flashDest').value,time:'À l\u2019instant',acks:'Accusés : 0/4 sites • Vérifications en attente'};
- flashes.unshift(f);renderFlashes();
+ var atts=pendingAtts.slice();
+ var f={site:$('#flashSite').value,type:$('#flashType').value,level:level,title:title,msg:msg,dest:$('#flashDest').value,time:'À l\u2019instant',acks:'Accusés : 0/4 sites • Vérifications en attente',atts:atts};
+ flashes.unshift(f);pendingAtts=[];renderPendingAtts();renderFlashes();
  if($('#flashToAction').checked&&(level==='Critique'||level==='Haute')){actions.unshift({title:'Vérifier suite à info flash : '+title.slice(0,80),site:'Groupe',src:'Signalement',owner:'Coordinateurs de site',priority:level==='Critique'?'Critique':'Majeure',due:plusDays(level==='Critique'?3:10),status:'À faire'});renderActions()}
- $('#flashTitle').value='';$('#flashMsg').value='';toast('Info flash diffusée à tous les sites ⚡')});
+ $('#flashTitle').value='';$('#flashMsg').value='';$('#flashLinkUrl').value='';
+ toast('Info flash diffusée à tous les sites ⚡'+(atts.length?' ('+atts.length+' pièce(s) jointe(s))':''))});
 
 /* ---------- EXTRACTIONS CSSCT ---------- */
 function exportIndicatorsCSV(){var rows=[['Périmètre','Indice sécurité','TF','TG','Actions en retard (démo)','Postes admin évalués %']];Object.keys(sitesData).forEach(function(k){var d=sitesData[k];rows.push([k==='Admin'?'Bureaux / Admin':k,d.index,fmt(d.tf,1),fmt(d.tg,2),d.late,d.admin])});download('indicateurs_par_site_lfd.csv',toCSV(rows));toast('Indicateurs par site exportés en CSV')}
 function exportSignalsCSV(){if(!sigs.length){toast('Aucun signalement dans cette session pour l\u2019instant');return}download('signalements_session_lfd.csv',toCSV([['Type','Site','Zone','Gravité','Faits','Action immédiate']].concat(sigs.map(function(s){return [s.type,s.site,s.zone,s.sev,s.facts,s.act]}))));toast('Signalements exportés en CSV')}
-function exportFlashesCSV(){download('infos_flash_groupe_lfd.csv',toCSV([['Niveau','Type','Émetteur','Titre','Message','Destinataires','Moment','Suivi']].concat(flashes.map(function(f){return [f.level,f.type,f.site,f.title,f.msg,f.dest,f.time,f.acks]}))));toast('Infos flash exportées en CSV')}
+function exportFlashesCSV(){download('infos_flash_groupe_lfd.csv',toCSV([['Niveau','Type','Émetteur','Titre','Message','Destinataires','Moment','Suivi','Pièces jointes']].concat(flashes.map(function(f){var atts=(f.atts||[]).map(function(a){return a.kind==='link'?a.name+' ('+a.url+')':a.name}).join(' | ');return [f.level,f.type,f.site,f.title,f.msg,f.dest,f.time,f.acks,atts]}))));toast('Infos flash exportées en CSV')}
 function cssctSummaryHTML(){var late=actions.filter(isLate);var g=sitesData['Groupe'];
  var siteRows=siteCards.map(function(s){return '<tr><td>'+s.name+'</td><td>'+s.index+'</td><td>'+fmt(s.tf,1)+'</td><td>'+s.late+'</td><td>'+s.admin+' %</td></tr>'}).join('');
- var lateRows=late.length?late.map(function(a){return '<li><strong>'+a.title+'</strong> — '+a.site+' • Resp. : '+(a.owner||'À attribuer')+' • Échéance : '+(a.due?a.due.split('-').reverse().join('/'):'—')+'</li>'}).join(''):'<li>Aucune action en retard dans la session.</li>';
- var flashRows=flashes.slice(0,5).map(function(f){return '<li><strong>['+f.level+'] '+f.title+'</strong> — '+f.site+' ('+f.time+')</li>'}).join('');
+ var lateRows=late.length?late.map(function(a){return '<li><strong>'+escHtml(a.title)+'</strong> — '+escHtml(a.site)+' • Resp. : '+escHtml(a.owner||'À attribuer')+' • Échéance : '+(a.due?a.due.split('-').reverse().join('/'):'—')+'</li>'}).join(''):'<li>Aucune action en retard dans la session.</li>';
+ var flashRows=flashes.slice(0,5).map(function(f){return '<li><strong>['+f.level+'] '+escHtml(f.title)+'</strong> — '+escHtml(f.site)+' ('+f.time+')'+((f.atts&&f.atts.length)?' • 📎 '+f.atts.length+' pièce(s) jointe(s) : '+f.atts.map(function(a){return escHtml(a.name)}).join(', '):'')+'</li>'}).join('');
  return '<p style="margin-top:0">Période : session en cours • Indice Groupe <strong>'+g.index+'</strong> • TF <strong>'+fmt(g.tf,1)+'</strong> • TG <strong>'+fmt(g.tg,2)+'</strong> • <strong>'+actions.length+'</strong> actions au plan, dont <strong>'+late.length+'</strong> en retard • <strong>'+sigs.length+'</strong> signalement(s) et <strong>'+flashes.length+'</strong> info(s) flash dans la session.</p>'
  +'<h4>Indicateurs par site (données de démonstration)</h4><div class="table-wrap"><table style="min-width:520px"><thead><tr><th>Site</th><th>Indice</th><th>TF</th><th>Retards</th><th>Postes admin évalués</th></tr></thead><tbody>'+siteRows+'</tbody></table></div>'
  +'<h4 style="margin-top:14px">Actions en retard — décisions attendues en CSSCT</h4><ul style="margin:6px 0;padding-left:18px;display:grid;gap:5px">'+lateRows+'</ul>'
